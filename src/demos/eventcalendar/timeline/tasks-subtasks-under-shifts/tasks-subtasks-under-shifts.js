@@ -225,6 +225,10 @@ export default {
       },
       onEventUpdateFailed: function (args) {
         var invalid = args.invalid;
+        if (!invalid) {
+          return;
+        }
+
         var msg = '';
 
         if (invalid.workOff) {

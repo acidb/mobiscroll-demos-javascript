@@ -33,14 +33,14 @@ export default {
         },
       },
       onEventCreateFailed: function (args) {
-        if (args.invalid.type == 'lunch') {
+        if (args.invalid && args.invalid.type == 'lunch') {
           mobiscroll.toast({
             message: "Can't create this task on lunch break.",
           });
         }
       },
       onEventUpdateFailed: function (args) {
-        if (args.invalid.type == 'lunch') {
+        if (args.invalid && args.invalid.type == 'lunch') {
           mobiscroll.toast({
             message: "Can't schedule this task on lunch break.",
           });
