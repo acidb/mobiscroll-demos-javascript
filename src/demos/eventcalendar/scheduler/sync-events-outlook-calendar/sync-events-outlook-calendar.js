@@ -52,7 +52,10 @@ export default {
             events = events.concat(resp);
             inst.setEvents(events);
           })
-          .catch(onError);
+          .catch(function (error) {
+            loadingEvents(false);
+            onError(error);
+          });
       } else {
         var index = calendarIds.indexOf(calendarId);
         if (index !== -1) {
@@ -108,7 +111,10 @@ export default {
               events = resp;
               inst.setEvents(events);
             })
-            .catch(onError);
+            .catch(function (error) {
+              loadingEvents(false);
+              onError(error);
+            });
         })
         .catch(onError);
     }
@@ -189,7 +195,10 @@ export default {
                 events = resp;
                 inst.setEvents(events);
               })
-              .catch(onError);
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
           }
         }, 200);
       },

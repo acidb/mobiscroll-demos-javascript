@@ -58,7 +58,10 @@ export default {
             events = events.concat(resp);
             inst.setOptions({ resources: newResources, data: events });
           })
-          .catch(onError);
+          .catch(function (error) {
+            loadingEvents(false);
+            onError(error);
+          });
       } else {
         var index = calendarIds.indexOf(calendarId);
         var newResources = myResources.slice();
@@ -149,7 +152,10 @@ export default {
               events = resp;
               inst.setEvents(events);
             })
-            .catch(onError);
+            .catch(function (error) {
+              loadingEvents(false);
+              onError(error);
+            });
 
           mobiscroll.enhance(calendarList);
         })
@@ -222,7 +228,10 @@ export default {
                 events = resp;
                 inst.setEvents(events);
               })
-              .catch(onError);
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
           }
         }, 200);
       },
