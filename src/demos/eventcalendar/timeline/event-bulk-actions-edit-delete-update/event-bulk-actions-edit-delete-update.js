@@ -53,7 +53,7 @@ export default {
             }
             calendar.updateEvent(eventsToUpdate);
             calendar.removeEvent(eventsToDelete);
-            calendar.setSelectedEvents([]);
+            selectEvents([]);
             mobiscroll.toast({
               message: 'Deleted',
             });
@@ -91,11 +91,25 @@ export default {
       }
       calendar.updateEvent(eventsToUpdate);
       calendar.addEvent(newEvents);
-      calendar.setSelectedEvents([]);
+      selectEvents([]);
 
       mobiscroll.toast({
         message: "All selected event's color changed to orange",
       });
+    }
+
+    function selectEvents(events) {
+      var titles = getSelectedEventTitles(events);
+      var item;
+
+      listElm.innerHTML = '';
+      for (var i = 0; i < titles.length; ++i) {
+        item = document.createElement('li');
+        item.appendChild(document.createTextNode(titles[i]));
+        listElm.appendChild(item);
+      }
+
+      calendar.setSelectedEvents(events);
     }
 
     var calendar = mobiscroll.eventcalendar('#demo-multiple-event-selection', {
@@ -166,6 +180,9 @@ export default {
           menu.open();
         });
       },
+      onSelectedEventsChange: function (args) {
+        selectEvents(args.events);
+      },
     });
 
     var menu = mobiscroll.select('#demo-context-menu', {
@@ -187,14 +204,14 @@ export default {
     });
 
     document.getElementById('select-all-events').addEventListener('click', function () {
-      calendar.setSelectedEvents(calendar.getEvents(firstDay, lastDay));
+      selectEvents(calendar.getEvents(firstDay, lastDay));
       mobiscroll.toast({
         message: 'All events selected from view',
       });
     });
 
     document.getElementById('reset-selection').addEventListener('click', function () {
-      calendar.setSelectedEvents([]);
+      selectEvents([]);
       mobiscroll.toast({
         message: 'Selection cleared',
       });
