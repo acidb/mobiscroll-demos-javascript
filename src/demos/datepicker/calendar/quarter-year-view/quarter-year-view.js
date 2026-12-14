@@ -37,7 +37,7 @@ export default {
     });
 
     function setType(yearView) {
-      var type = '';
+      var type;
       if (yearView) {
         type = 'year';
       } else {
