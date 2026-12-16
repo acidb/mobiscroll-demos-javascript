@@ -53,7 +53,7 @@ export default {
     });
 
     myElement.addEventListener('click', function (e) {
-      if (e.target.id === 'demo-agenda-empty-add') {
+      if (e.target.closest('#demo-agenda-empty-add')) {
         mobiscroll.toast({ message: 'Add button clicked' });
       }
     });
