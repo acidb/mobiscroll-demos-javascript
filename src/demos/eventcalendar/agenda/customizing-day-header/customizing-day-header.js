@@ -33,9 +33,11 @@ export default {
     document.getElementById('demo-custom-day-header').addEventListener('click', function (e) {
       var target = e.target.closest('.mds-custom-day-header-btn');
       if (target) {
+        // Build a local date: new Date('YYYY-MM-DD') would be midnight UTC, the previous day west of UTC
+        var parts = target.getAttribute('data-date').split('-');
         var newEvent = {
           title: 'Event',
-          start: new Date(target.getAttribute('data-date')),
+          start: new Date(+parts[0], parts[1] - 1, +parts[2]),
           allDay: true,
         };
 
