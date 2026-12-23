@@ -148,26 +148,22 @@ export default {
       if (!resource.loaded) {
         var newEvents = myEvents.slice();
 
-        mobiscroll.getJson(
-          'https://trial.mobiscroll.com/load-resources/?res=' + args.resource,
-          function (data) {
-            newEvents = newEvents.concat(data.events);
+        mobiscroll.getJson('https://node.mobiscroll.com/trial/load-resources/?res=' + args.resource, function (data) {
+          newEvents = newEvents.concat(data.events);
 
-            myEvents = newEvents;
-            resource.children = data.resources;
-            resource.loaded = true;
+          myEvents = newEvents;
+          resource.children = data.resources;
+          resource.loaded = true;
 
-            myCalendar.setOptions({
-              data: newEvents,
-              resources: newResources,
-            });
+          myCalendar.setOptions({
+            data: newEvents,
+            resources: newResources,
+          });
 
-            mobiscroll.toast({
-              message: 'Resources loaded',
-            });
-          },
-          'jsonp',
-        );
+          mobiscroll.toast({
+            message: 'Resources loaded',
+          });
+        });
       }
     }
 

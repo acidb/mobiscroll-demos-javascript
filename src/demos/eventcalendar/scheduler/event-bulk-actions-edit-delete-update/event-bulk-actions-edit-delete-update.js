@@ -195,13 +195,9 @@ export default {
       updateSelectedEvents();
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      function (events) {
-        calendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+      calendar.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

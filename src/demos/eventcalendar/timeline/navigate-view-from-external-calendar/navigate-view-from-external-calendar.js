@@ -29,13 +29,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/filter-resource-events/',
-      function (events) {
-        dayInst.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/filter-resource-events/', function (events) {
+      dayInst.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

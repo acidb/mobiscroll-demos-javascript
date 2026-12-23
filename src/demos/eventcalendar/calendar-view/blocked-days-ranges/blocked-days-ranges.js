@@ -49,13 +49,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/work-events/',
-      function (events) {
-        inst.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/work-events/', function (events) {
+      inst.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

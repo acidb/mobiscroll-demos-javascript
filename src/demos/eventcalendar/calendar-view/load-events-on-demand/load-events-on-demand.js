@@ -17,7 +17,7 @@ export default {
         var month = event.month.getMonth();
 
         mobiscroll.getJson(
-          'https://trial.mobiscroll.com/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
+          'https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
           function (data) {
             inst.setEvents(data);
 
@@ -25,7 +25,6 @@ export default {
               message: 'New events loaded',
             });
           },
-          'jsonp',
         );
       },
     });

@@ -15,14 +15,13 @@ export default {
         var month = event.firstDay.getMonth();
 
         mobiscroll.getJson(
-          'https://trial.mobiscroll.com/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
+          'https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5',
           function (events) {
             inst.setEvents(events);
             mobiscroll.toast({
               message: 'New events loaded',
             });
           },
-          'jsonp',
         );
       },
     });

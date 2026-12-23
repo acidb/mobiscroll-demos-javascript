@@ -36,13 +36,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      function (events) {
-        calendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+      calendar.setEvents(events);
+    });
 
     function getFirstDayOfWeek(d, prev) {
       var day = d.getDay();

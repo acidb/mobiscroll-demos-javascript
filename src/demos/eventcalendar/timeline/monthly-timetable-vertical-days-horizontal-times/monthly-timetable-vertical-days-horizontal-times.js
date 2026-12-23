@@ -19,13 +19,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/timeline-vertical-events/',
-      function (events) {
-        calendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/timeline-vertical-events/', function (events) {
+      calendar.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

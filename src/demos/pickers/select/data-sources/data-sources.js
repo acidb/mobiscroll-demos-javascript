@@ -57,7 +57,7 @@ export default {
       inputElement: document.getElementById('demo-data-sources-html-input'),
     });
 
-    mobiscroll.getJson('https://trial.mobiscroll.com/content/languages.json', function (resp) {
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/content/languages.json', function (resp) {
       inst.setOptions({ data: resp });
     });
   },

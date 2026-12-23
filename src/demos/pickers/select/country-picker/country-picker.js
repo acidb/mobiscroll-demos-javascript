@@ -24,7 +24,7 @@ export default {
       },
     });
 
-    mobiscroll.getJson('https://trial.mobiscroll.com/content/countries.json', function (resp) {
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/content/countries.json', function (resp) {
       var countries = [];
       for (var i = 0; i < resp.length; ++i) {
         var country = resp[i];

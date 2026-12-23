@@ -32,13 +32,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      function (events) {
-        calendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+      calendar.setEvents(events);
+    });
 
     document.querySelectorAll('.md-view-change').forEach(function (elm) {
       elm.addEventListener('change', function (ev) {

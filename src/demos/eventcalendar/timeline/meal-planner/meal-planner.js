@@ -228,13 +228,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/meal-planner/',
-      function (events) {
-        calendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/meal-planner/', function (events) {
+      calendar.setEvents(events);
+    });
 
     popup = mobiscroll.popup('#meal-planner-popup', {
       display: 'bottom',

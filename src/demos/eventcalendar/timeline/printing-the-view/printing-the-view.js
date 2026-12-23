@@ -57,13 +57,9 @@ export default {
       ],
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/daily-weekly-events/',
-      function (events) {
-        inst.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/daily-weekly-events/', function (events) {
+      inst.setEvents(events);
+    });
 
     document.getElementById('print-button').addEventListener('click', function () {
       inst.print();

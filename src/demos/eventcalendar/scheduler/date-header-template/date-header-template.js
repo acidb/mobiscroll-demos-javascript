@@ -99,13 +99,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/resource-events/?vers=5',
-      function (events) {
-        calendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/resource-events/?vers=5', function (events) {
+      calendar.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

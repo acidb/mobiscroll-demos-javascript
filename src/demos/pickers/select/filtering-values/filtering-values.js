@@ -88,21 +88,17 @@ export default {
     });
 
     function remoteFiltering(filterText) {
-      mobiscroll.getJson(
-        'https://trial.mobiscroll.com/airports/' + encodeURIComponent(filterText),
-        function (data) {
-          var item;
-          var airports = [];
+      mobiscroll.getJson('https://node.mobiscroll.com/trial/airports/' + encodeURIComponent(filterText), function (data) {
+        var item;
+        var airports = [];
 
-          for (var i = 0; i < data.length; i++) {
-            item = data[i];
-            airports.push({ text: item.name, value: item.code });
-          }
+        for (var i = 0; i < data.length; i++) {
+          item = data[i];
+          airports.push({ text: item.name, value: item.code });
+        }
 
-          inst.setOptions({ data: airports });
-        },
-        'jsonp',
-      );
+        inst.setOptions({ data: airports });
+      });
     }
 
     remoteFiltering('');

@@ -101,13 +101,9 @@ export default {
       handleZoom(zoomLevel - 1);
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/timeline-zoom-events/',
-      function (events) {
-        myCalendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/timeline-zoom-events/', function (events) {
+      myCalendar.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

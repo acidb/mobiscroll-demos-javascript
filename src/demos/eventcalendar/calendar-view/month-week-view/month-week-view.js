@@ -30,15 +30,11 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      function (events) {
-        one.setEvents(events);
-        two.setEvents(events);
-        three.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+      one.setEvents(events);
+      two.setEvents(events);
+      three.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

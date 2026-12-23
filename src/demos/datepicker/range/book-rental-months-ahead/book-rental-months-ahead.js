@@ -200,7 +200,7 @@ export default {
     }
 
     mobiscroll.getJson(
-      'https://trial.mobiscroll.com/getrentals/?year=' + now.getFullYear() + '&month=' + now.getMonth(),
+      'https://node.mobiscroll.com/trial/getrentals/?year=' + now.getFullYear() + '&month=' + now.getMonth(),
       function (data) {
         var prices = data.prices;
         var bookings = data.bookings;
@@ -240,7 +240,6 @@ export default {
         }
         myCalendar.setOptions({ labels: labels, invalid: invalids, colors: colors.concat(monthColors) });
       },
-      'jsonp',
     );
   },
   // eslint-disable-next-line es5/no-template-literals

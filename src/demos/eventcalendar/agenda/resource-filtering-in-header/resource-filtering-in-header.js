@@ -54,17 +54,13 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/filter-resource-events/',
-      function (events) {
-        myEvents = events;
-        var filteredEvents = myEvents.filter(function (e) {
-          return selectedResources[e.resource];
-        });
-        calendar.setEvents(filteredEvents);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/filter-resource-events/', function (events) {
+      myEvents = events;
+      var filteredEvents = myEvents.filter(function (e) {
+        return selectedResources[e.resource];
+      });
+      calendar.setEvents(filteredEvents);
+    });
 
     document.querySelectorAll('.mds-header-filter-input').forEach(function (target) {
       target.addEventListener('change', function () {

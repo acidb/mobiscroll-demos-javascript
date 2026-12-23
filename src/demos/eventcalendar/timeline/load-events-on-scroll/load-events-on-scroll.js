@@ -45,17 +45,13 @@ export default {
       onVirtualLoading: function (args, inst) {
         var start = mobiscroll.formatDate('YYYY-MM-DD', args.viewStart);
         var end = mobiscroll.formatDate('YYYY-MM-DD', args.viewEnd);
-        mobiscroll.getJson(
-          'https://trial.mobiscroll.com/load-data-scroll/?start=' + start + '&end=' + end,
-          function (data) {
-            inst.setEvents(data.events);
-            mobiscroll.toast({
-              message: 'Loading events...',
-              duration: 1000,
-            });
-          },
-          'jsonp',
-        );
+        mobiscroll.getJson('https://node.mobiscroll.com/trial/load-data-scroll/?start=' + start + '&end=' + end, function (data) {
+          inst.setEvents(data.events);
+          mobiscroll.toast({
+            message: 'Loading events...',
+            duration: 1000,
+          });
+        });
       },
     });
   },

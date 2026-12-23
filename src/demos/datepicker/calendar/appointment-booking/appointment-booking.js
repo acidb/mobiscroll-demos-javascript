@@ -71,7 +71,7 @@ export default {
       var labels = [];
 
       mobiscroll.getJson(
-        'https://trial.mobiscroll.com/getprices/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
+        'https://node.mobiscroll.com/trial/getprices/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
         function (bookings) {
           for (var i = 0; i < bookings.length; ++i) {
             var booking = bookings[i];
@@ -89,7 +89,6 @@ export default {
           }
           callback({ labels: labels, invalid: invalid });
         },
-        'jsonp',
       );
     }
 
@@ -98,7 +97,7 @@ export default {
       var labels = [];
 
       mobiscroll.getJson(
-        'https://trial.mobiscroll.com/getbookingtime/?year=' + day.getFullYear() + '&month=' + day.getMonth(),
+        'https://node.mobiscroll.com/trial/getbookingtime/?year=' + day.getFullYear() + '&month=' + day.getMonth(),
         function (bookings) {
           for (var i = 0; i < bookings.length; ++i) {
             var booking = bookings[i];
@@ -117,7 +116,6 @@ export default {
           }
           callback({ labels: labels, invalid: invalid });
         },
-        'jsonp',
       );
     }
 
@@ -126,7 +124,7 @@ export default {
       var labels = [];
 
       mobiscroll.getJson(
-        'https://trial.mobiscroll.com/getbookings/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
+        'https://node.mobiscroll.com/trial/getbookings/?year=' + d.getFullYear() + '&month=' + d.getMonth(),
         function (bookings) {
           for (var i = 0; i < bookings.length; ++i) {
             var booking = bookings[i];
@@ -144,7 +142,6 @@ export default {
           }
           callback({ labels: labels, invalid: invalid });
         },
-        'jsonp',
       );
     }
   },

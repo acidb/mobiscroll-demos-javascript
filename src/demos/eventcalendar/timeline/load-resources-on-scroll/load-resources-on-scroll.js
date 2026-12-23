@@ -57,7 +57,7 @@ export default {
         }
 
         mobiscroll.getJson(
-          'https://trial.mobiscroll.com/load-data-scroll/?start=' +
+          'https://node.mobiscroll.com/trial/load-data-scroll/?start=' +
             start +
             '&end=' +
             end +
@@ -78,7 +78,6 @@ export default {
               inst.setEvents(newData.events);
             }
           },
-          'jsonp',
         );
       },
     });

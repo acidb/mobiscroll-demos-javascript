@@ -17,13 +17,9 @@ export default {
       modules: [mobiscroll.print],
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/events/?vers=5',
-      function (events) {
-        inst.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+      inst.setEvents(events);
+    });
 
     document.getElementById('print-button').addEventListener('click', function () {
       inst.print();

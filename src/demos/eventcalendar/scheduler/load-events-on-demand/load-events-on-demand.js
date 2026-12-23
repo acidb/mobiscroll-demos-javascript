@@ -16,7 +16,7 @@ export default {
         var day = event.firstDay.getDate();
 
         mobiscroll.getJson(
-          'https://trial.mobiscroll.com/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day,
+          'https://node.mobiscroll.com/trial/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day,
           function (data) {
             var events = [];
 
@@ -36,7 +36,6 @@ export default {
               message: 'New events loaded',
             });
           },
-          'jsonp',
         );
       },
     });

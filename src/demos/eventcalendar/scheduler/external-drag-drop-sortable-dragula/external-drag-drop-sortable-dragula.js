@@ -118,13 +118,9 @@ export default {
       },
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/drag-drop-events/',
-      function (events) {
-        myCalendar.setEvents(events);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/drag-drop-events/', function (events) {
+      myCalendar.setEvents(events);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `

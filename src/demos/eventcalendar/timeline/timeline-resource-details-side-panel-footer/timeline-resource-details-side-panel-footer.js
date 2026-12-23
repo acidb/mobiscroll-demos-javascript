@@ -216,14 +216,10 @@ export default {
       }
     });
 
-    mobiscroll.getJson(
-      'https://trial.mobiscroll.com/multiday-events/',
-      function (events) {
-        calendar.setEvents(events);
-        refreshData(calendar);
-      },
-      'jsonp',
-    );
+    mobiscroll.getJson('https://node.mobiscroll.com/trial/multiday-events/', function (events) {
+      calendar.setEvents(events);
+      refreshData(calendar);
+    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `
