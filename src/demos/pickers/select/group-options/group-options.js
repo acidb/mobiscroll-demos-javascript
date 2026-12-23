@@ -13,7 +13,7 @@ export default {
     });
 
     mobiscroll.select('#demo-single-group-select-wheel', {
-      showGroupWheels: true,
+      showGroupWheel: true,
       inputElement: document.getElementById('demo-single-group-select-wheel-input'),
     });
 

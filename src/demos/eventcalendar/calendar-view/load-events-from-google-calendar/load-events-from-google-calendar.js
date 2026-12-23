@@ -32,7 +32,10 @@ export default {
           loadingEvents(false);
           calInst.setEvents(resp);
         })
-        .catch(onError);
+        .catch(function (error) {
+          loadingEvents(false);
+          onError(error);
+        });
     }
 
     function loadingEvents(show) {

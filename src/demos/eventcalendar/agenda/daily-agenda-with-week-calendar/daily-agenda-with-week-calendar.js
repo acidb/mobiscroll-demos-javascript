@@ -11,7 +11,7 @@ export default {
     var inst = mobiscroll.eventcalendar('#demo-daily-agenda', {
       view: {
         calendar: { type: 'week' },
-        agenda: { type: 'day' },
+        agenda: { type: 'day', swipe: true },
       },
       onEventClick: function (args) {
         mobiscroll.toast({

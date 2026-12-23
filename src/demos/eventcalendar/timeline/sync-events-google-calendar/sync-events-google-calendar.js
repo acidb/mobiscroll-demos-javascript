@@ -73,7 +73,10 @@ export default {
           events = resp;
           inst.setEvents(events);
         })
-        .catch(onError);
+        .catch(function (error) {
+          loadingEvents(false);
+          onError(error);
+        });
     }
 
     function loadingEvents(show) {
@@ -150,7 +153,10 @@ export default {
               events = resp;
               inst.setEvents(events);
             })
-            .catch(onError);
+            .catch(function (error) {
+              loadingEvents(false);
+              onError(error);
+            });
 
           mobiscroll.enhance(calendarList);
         })
@@ -222,7 +228,10 @@ export default {
                 events = resp;
                 inst.setEvents(events);
               })
-              .catch(onError);
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
           }
         }, 200);
       },

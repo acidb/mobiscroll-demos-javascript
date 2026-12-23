@@ -138,7 +138,7 @@ export default {
       touchUi: false,
       disabled: true,
       onChange: function (args) {
-        if (event.value) {
+        if (args.value) {
           subdivisionInst.setOptions({ data: getData(null, args.value), disabled: false });
           mobiscroll.getInst(subdivisionElm, true).setOptions({ disabled: false });
         } else {

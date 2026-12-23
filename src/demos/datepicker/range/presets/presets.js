@@ -8,13 +8,6 @@ export default {
       // theme
     });
 
-    var now = new Date();
-    var curr = new Date();
-    var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-    var startWeek = new Date(curr.setDate(curr.getDate() - curr.getDay()));
-    var endWeek = new Date(curr.setDate(curr.getDate() - curr.getDay() + 6));
-    var startMonth = new Date(curr.getFullYear(), curr.getMonth() - 1, 1);
-    var endMonth = new Date(curr.getFullYear(), curr.getMonth(), 0);
     var inst = mobiscroll.datepicker('#demo', {
       controls: ['calendar'],
       select: 'range',
@@ -23,6 +16,7 @@ export default {
     });
 
     document.querySelector('.md-today').addEventListener('click', function () {
+      var now = new Date();
       mobiscroll.toast({
         message: 'Today Selected',
       });
@@ -30,6 +24,8 @@ export default {
     });
 
     document.querySelector('.md-yesterday').addEventListener('click', function () {
+      var now = new Date();
+      var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
       mobiscroll.toast({
         message: 'Yesterday Selected',
       });
@@ -37,6 +33,9 @@ export default {
     });
 
     document.querySelector('.md-week').addEventListener('click', function () {
+      var now = new Date();
+      var startWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+      var endWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 6);
       mobiscroll.toast({
         message: 'This Week Selected',
       });
@@ -44,6 +43,9 @@ export default {
     });
 
     document.querySelector('.md-month').addEventListener('click', function () {
+      var now = new Date();
+      var startMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      var endMonth = new Date(now.getFullYear(), now.getMonth(), 0);
       mobiscroll.toast({
         message: 'Last Month Selected',
       });
