@@ -25,7 +25,7 @@ export default {
           '<label><input mbsc-segmented type="radio" name="view" value="q2" class="md-quarter-year-view-change">Q2</label>' +
           '<label><input mbsc-segmented type="radio" name="view" value="q3" class="md-quarter-year-view-change">Q3</label>' +
           '<label><input mbsc-segmented type="radio" name="view" value="q4" class="md-quarter-year-view-change">Q4</label>' +
-          '<label><input mbsc-segmented typce="radio" name="view" value="year" class="md-quarter-year-view-change">Year</label></div>' +
+          '<label><input mbsc-segmented type="radio" name="view" value="year" class="md-quarter-year-view-change">Year</label></div>' +
           '<div mbsc-calendar-prev></div>' +
           '<div mbsc-calendar-next></div>'
         );
@@ -84,7 +84,6 @@ export default {
               date = new Date(year, selectedDate.getMonth(), 1);
               break;
           }
-          console.log(year, selectedDate, type, date);
           myCalendar.setOptions({ calendarType: type });
           myCalendar.navigate(date);
         });
