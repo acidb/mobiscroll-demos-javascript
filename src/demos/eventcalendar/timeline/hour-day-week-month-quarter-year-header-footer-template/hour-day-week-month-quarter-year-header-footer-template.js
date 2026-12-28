@@ -73,8 +73,8 @@ export default {
       return eventOccurrence;
     }
 
-    function getOccuppancy(events) {
-      var occuppancy = 0;
+    function getOccupancy(events) {
+      var occupancy = 0;
 
       if (events) {
         var resourceIds = [];
@@ -86,10 +86,10 @@ export default {
             resourceIds.push(event.resource);
           }
         }
-        occuppancy = ((nr * 100) / myResources.length).toFixed(0);
+        occupancy = ((nr * 100) / myResources.length).toFixed(0);
       }
 
-      return '<div class="md-date-footer">' + occuppancy + '%</div>';
+      return '<div class="md-date-footer">' + occupancy + '%</div>';
     }
 
     mobiscroll.eventcalendar('#demo-hour-header-template', {
@@ -195,7 +195,7 @@ export default {
         );
       },
       renderHourFooter: function (args) {
-        return getOccuppancy(args.events);
+        return getOccupancy(args.events);
       },
     });
 
@@ -308,7 +308,7 @@ export default {
         );
       },
       renderDayFooter: function (args) {
-        return getOccuppancy(args.events);
+        return getOccupancy(args.events);
       },
     });
 
@@ -419,7 +419,7 @@ export default {
         );
       },
       renderWeekFooter: function (args) {
-        return getOccuppancy(args.events);
+        return getOccupancy(args.events);
       },
     });
 
@@ -528,7 +528,7 @@ export default {
         );
       },
       renderMonthFooter: function (args) {
-        return getOccuppancy(args.events);
+        return getOccupancy(args.events);
       },
     });
 
@@ -637,7 +637,7 @@ export default {
         );
       },
       renderQuarterFooter: function (args) {
-        return getOccuppancy(args.events);
+        return getOccupancy(args.events);
       },
     });
 
@@ -746,7 +746,7 @@ export default {
         );
       },
       renderYearFooter: function (args) {
-        return getOccuppancy(args.events);
+        return getOccupancy(args.events);
       },
     });
   },
