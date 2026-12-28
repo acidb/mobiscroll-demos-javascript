@@ -62,7 +62,7 @@ export default {
           '.png" />' +
           '<div class="md-image-text-name">' +
           item.display +
-          '</div>'
+          '</div></div>'
         );
       },
     });
@@ -72,7 +72,7 @@ export default {
   markup: `
 <label>
     Users
-    <input mbsc-input id="demo-image-text" value="Barry Lyon, Hortense Tinker" data-dropdown="true" data-tags="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..." />
+    <input mbsc-input id="demo-image-text" data-dropdown="true" data-tags="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..." />
 </label>
   `,
   // eslint-disable-next-line es5/no-template-literals

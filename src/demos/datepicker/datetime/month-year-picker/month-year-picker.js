@@ -14,7 +14,7 @@ export default {
     mobiscroll.datepicker('#picker', {
       controls: ['date'],
       dateFormat: 'MM/YYYY',
-      dateWheels: 'DD MMMM YYYY',
+      dateWheels: 'MMMM YYYY',
       min: now,
       minWidth: 100,
       max: until,
@@ -34,7 +34,7 @@ export default {
     </label>
     <label>
         Expiration
-        <input mbsc-input id="picker" type="text" placeholder="Required" value="12/2025"/>
+        <input mbsc-input id="picker" type="text" placeholder="Required" />
     </label>
     <label>
         Security

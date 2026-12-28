@@ -10,7 +10,7 @@ export default {
 
     var cities = [
       {
-        value: 'at;',
+        value: 'atl',
         text: 'Atlanta',
       },
       {

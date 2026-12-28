@@ -53,9 +53,7 @@ export default {
       ],
     });
 
-    var inst = mobiscroll.select('#demo-data-sources-remote', {
-      inputElement: document.getElementById('demo-data-sources-html-input'),
-    });
+    var inst = mobiscroll.select('#demo-data-sources-remote');
 
     mobiscroll.getJson('https://node.mobiscroll.com/trial/content/languages.json', function (resp) {
       inst.setOptions({ data: resp });
@@ -91,7 +89,7 @@ export default {
         <div class="mbsc-col-sm-12 mbsc-col-md-4">
             <label>
                 Remote data
-                <input mbsc-input id="demo-data-sources-remote" data-dropdown="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..."></select>
+                <input mbsc-input id="demo-data-sources-remote" data-dropdown="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..." />
             </label>
         </div>
     </div>

@@ -222,7 +222,7 @@ export default {
             labels.push({
               start: checkIn,
               end: newCheckOut,
-              text: 'booked',
+              title: 'booked',
               textColor: '#888',
             });
             invalids.push({
@@ -233,7 +233,7 @@ export default {
           } else if (new Date(price.date) >= endDate) {
             labels.push({
               date: new Date(price.date),
-              text: price.text,
+              title: price.text,
               textColor: price.textColor,
             });
           }

@@ -1,4 +1,5 @@
 import * as mobiscroll from '@mobiscroll/javascript';
+import { dyndatetime } from '../../../../dyndatetime';
 
 export default {
   // eslint-disable-next-line es5/no-shorthand-properties
@@ -7,10 +8,6 @@ export default {
       // locale,
       // theme
     });
-
-    var now = new Date();
-    var day = now.getDay();
-    var monday = now.getDate() - day + (day == 0 ? -6 : 1);
 
     mobiscroll.eventcalendar('#demo-custom-event-sort', {
       // drag,
@@ -21,7 +18,7 @@ export default {
       },
       data: [
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday),
+          start: dyndatetime('y,m,d-2'),
           title: 'Kate OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -29,7 +26,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday),
+          start: dyndatetime('y,m,d-2'),
           title: 'John OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -37,7 +34,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday),
+          start: dyndatetime('y,m,d-2'),
           title: 'Mark OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -45,7 +42,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday),
+          start: dyndatetime('y,m,d-2'),
           title: 'Emma OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -53,7 +50,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 1),
+          start: dyndatetime('y,m,d-1'),
           title: 'Mark OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -61,7 +58,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 1),
+          start: dyndatetime('y,m,d-1'),
           title: 'Carol OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -69,7 +66,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 2),
+          start: dyndatetime('y,m,d'),
           title: 'Luke OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -77,7 +74,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 2),
+          start: dyndatetime('y,m,d'),
           title: 'Carol OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -85,7 +82,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 2),
+          start: dyndatetime('y,m,d'),
           title: 'Kate OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -93,7 +90,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 2),
+          start: dyndatetime('y,m,d'),
           title: 'Dean OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -101,7 +98,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 2),
+          start: dyndatetime('y,m,d'),
           title: 'Emma OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -109,7 +106,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 2),
+          start: dyndatetime('y,m,d'),
           title: 'Jason OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -117,7 +114,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 3),
+          start: dyndatetime('y,m,d+1'),
           title: 'Jason OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -125,7 +122,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 4),
+          start: dyndatetime('y,m,d+2'),
           title: 'Ryan OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,
@@ -133,7 +130,7 @@ export default {
           order: 1,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 4),
+          start: dyndatetime('y,m,d+2'),
           title: 'John OFF (APPROVED)',
           color: '#00ca10',
           allDay: true,
@@ -141,7 +138,7 @@ export default {
           order: 2,
         },
         {
-          start: new Date(now.getFullYear(), now.getMonth(), monday + 4),
+          start: dyndatetime('y,m,d+2'),
           title: 'Dean OFF (PROPOSED)',
           color: '#e7b300',
           allDay: true,

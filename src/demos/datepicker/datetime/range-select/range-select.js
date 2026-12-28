@@ -15,8 +15,8 @@ export default {
       showRangeLabels: true,
       rangeStartLabel: 'Outbound',
       rangeEndLabel: 'Return',
-      minRange: 3,
-      maxRange: 10,
+      minRange: 3 * 24 * 60 * 60 * 1000,
+      maxRange: 10 * 24 * 60 * 60 * 1000,
     });
   },
   // eslint-disable-next-line es5/no-template-literals

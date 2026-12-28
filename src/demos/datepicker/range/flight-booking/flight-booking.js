@@ -72,6 +72,7 @@ export default {
         mobiscroll.getInst(document.getElementById('demo-flight-booking-type-return')).setOptions({ disabled: oneWay });
 
         if (oneWay) {
+          document.getElementById('demo-flight-booking-type-return').value = '';
           booking.setOptions({
             select: 'date',
           });

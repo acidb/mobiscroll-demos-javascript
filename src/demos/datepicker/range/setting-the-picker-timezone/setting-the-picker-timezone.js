@@ -28,7 +28,7 @@ export default {
         var valueSpan = document.getElementById('selected-value');
         var value = inst.getVal();
         valueSpan.parentElement.classList.remove('hidden');
-        valueSpan.innerHTML = 'from: <code>' + value[0] + '</code><br>to: <code>' + value[1] + '</code>';
+        valueSpan.innerHTML = 'from: <code>' + value[0] + '</code><br>to: <code>' + (value[1] || '') + '</code>';
       },
     });
   },
