@@ -1356,8 +1356,13 @@ export default {
 
         if (isEdit) {
           calendar.updateEvent(draggedEvent);
+          myEvents = myEvents.map(function (ev) {
+            return ev.id === draggedEvent.id ? draggedEvent : ev;
+          });
         } else {
-          calendar.addEvent(draggedEvent);
+          var scheduledEvent = Object.assign({}, draggedEvent, { status: 'scheduled', color: statusColors['scheduled'] });
+          calendar.addEvent(scheduledEvent);
+          myEvents.push(scheduledEvent);
         }
         return true;
       }
@@ -1516,6 +1521,7 @@ export default {
         var moved = moveToFirstAvailableSlot(draggedEvent, false);
         if (moved) {
           if (args.action === 'externalDrop') {
+            scheduledJobIds.push(args.event.id);
             var jobEl = document.getElementById('mds-dispatch-event-' + args.event.id);
             if (jobEl) jobEl.remove();
           }
@@ -1530,6 +1536,11 @@ export default {
             message: 'No available slot found for ' + args.event.from + ' → ' + args.event.to,
           });
         }
+      },
+      onEventUpdated: function (args) {
+        myEvents = myEvents.map(function (ev) {
+          return ev.id === args.event.id ? args.event : ev;
+        });
       },
       onEventUpdateFailed: function (args) {
         var draggedEvent = args.event;
