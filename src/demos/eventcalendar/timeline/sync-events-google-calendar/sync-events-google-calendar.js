@@ -334,13 +334,13 @@ export default {
 
     // Sign in
     calendarElm.addEventListener('click', function (ev) {
-      if (ev.target.id === 'google-cal-sign-in') {
+      if (ev.target.closest('#google-cal-sign-in')) {
         if (!googleCalendarSync.isSignedIn()) {
           googleCalendarSync.signIn().catch(onError);
         }
-      } else if (ev.target.id === 'google-cal-today') {
+      } else if (ev.target.closest('#google-cal-today')) {
         inst.navigate(new Date());
-      } else if (ev.target.id === 'google-cal-get-calendars') {
+      } else if (ev.target.closest('#google-cal-get-calendars')) {
         popup.open();
       }
     });
@@ -365,7 +365,7 @@ export default {
 
     // Sign out
     popupElm.addEventListener('click', function (ev) {
-      if (ev.target.id === 'google-cal-sign-in') {
+      if (ev.target.closest('#google-cal-sign-out')) {
         googleCalendarSync.signOut().catch(onError);
       }
     });

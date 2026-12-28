@@ -109,6 +109,7 @@ export default {
     var dialog = mobiscroll.popup('#external-event-dialog', {
       display: 'anchored',
       width: 400,
+      closeOnOverlayClick: false,
       contentPadding: false,
       touchUi: false,
       headerText: 'Assign task',

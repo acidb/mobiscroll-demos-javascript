@@ -19,63 +19,81 @@ export default {
       },
       data: [
         {
-          start: dyndatetime('y,m,d-2'),
-          end: dyndatetime('y,m,d+1'),
-          allDay: true,
+          start: dyndatetime('y,m,d-1,8'),
+          end: dyndatetime('y,m,d-1,15'),
           title: 'Event 1',
           resource: 1,
         },
         {
-          start: dyndatetime('y,m,d,9'),
-          end: dyndatetime('y,m,d+4,15'),
+          start: dyndatetime('y,m,d-1,10'),
+          end: dyndatetime('y,m,d-1,13'),
           title: 'Event 2',
-          resource: 2,
+          resource: 1,
         },
         {
-          start: dyndatetime('y,m,d+3'),
-          end: dyndatetime('y,m,d+10'),
-          allDay: true,
+          start: dyndatetime('y,m,d,7'),
+          end: dyndatetime('y,m,d,14'),
           title: 'Event 3',
-          resource: 2,
+          resource: 1,
         },
         {
-          start: dyndatetime('y,m,d-10,7'),
-          end: dyndatetime('y,m,d-5,12'),
+          start: dyndatetime('y,m,d-2,9'),
+          end: dyndatetime('y,m,d-2,15'),
           title: 'Event 4',
           resource: 2,
         },
         {
-          start: dyndatetime('y,m,d+7'),
-          end: dyndatetime('y,m,d+13'),
-          allDay: true,
+          start: dyndatetime('y,m,d+1,7'),
+          end: dyndatetime('y,m,d+1,12'),
           title: 'Event 5',
+          resource: 2,
+        },
+        {
+          start: dyndatetime('y,m,d+2,11'),
+          end: dyndatetime('y,m,d+2,16'),
+          title: 'Event 6',
           resource: 3,
         },
         {
-          start: dyndatetime('y,m,d,8'),
-          end: dyndatetime('y,m,d+2,20'),
-          title: 'Event 6',
-          resource: 4,
-        },
-        {
-          start: dyndatetime('y,m,d-2'),
-          end: dyndatetime('y,m,d+1'),
-          allDay: true,
+          start: dyndatetime('y,m,d-3,8'),
+          end: dyndatetime('y,m,d-3,20'),
           title: 'Event 7',
           resource: 4,
         },
         {
-          start: dyndatetime('y,m,d-8'),
-          end: dyndatetime('y,m,d-3'),
-          allDay: true,
+          start: dyndatetime('y,m,d,9'),
+          end: dyndatetime('y,m,d,15'),
           title: 'Event 8',
+          resource: 4,
+        },
+        {
+          start: dyndatetime('y,m,d,13'),
+          end: dyndatetime('y,m,d,19'),
+          title: 'Event 9',
           resource: 5,
         },
         {
-          start: dyndatetime('y,m,d+6'),
-          end: dyndatetime('y,m,d+14'),
-          allDay: true,
-          title: 'Event 9',
+          start: dyndatetime('y,m,d+1,12'),
+          end: dyndatetime('y,m,d+1,20'),
+          title: 'Event 10',
+          resource: 5,
+        },
+        {
+          start: dyndatetime('y,m,d+2,18'),
+          end: dyndatetime('y,m,d+2,22'),
+          title: 'Event 11',
+          resource: 5,
+        },
+        {
+          start: dyndatetime('y,m,d-4,10'),
+          end: dyndatetime('y,m,d-4,16'),
+          title: 'Event 12',
+          resource: 6,
+        },
+        {
+          start: dyndatetime('y,m,d-3,15'),
+          end: dyndatetime('y,m,d-3,20'),
+          title: 'Event 13',
           resource: 6,
         },
       ],
@@ -164,10 +182,6 @@ export default {
         }
       });
     });
-
-    mobiscroll.getJson('https://node.mobiscroll.com/trial/timeline-events/', function (events) {
-      calendar.setEvents(events);
-    });
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `
@@ -177,30 +191,6 @@ export default {
   `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.md-event-listing-cont {
-    position: relative;
-    padding-left: 50px;
-}
-
-.md-event-listing-avatar {
-    position: absolute;
-    max-height: 50px;
-    max-width: 50px;
-    top: 21px;
-    -webkit-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    left: 20px;
-}
-
-.md-event-listing-name {
-    font-size: 16px;
-}
-
-.md-event-listing-title {
-    font-size: 12px;
-    margin-top: 5px;
-}
-
 .md-event-listing .mbsc-segmented {
     max-width: 350px;
     margin: 0 auto;

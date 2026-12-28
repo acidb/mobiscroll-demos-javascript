@@ -79,7 +79,7 @@ export default {
           '<div mbsc-calendar-nav></div>' +
           '<div class="md-timezone-header">' +
           '<div mbsc-calendar-prev></div>' +
-          '<div mbsc-calendar-toda></div>' +
+          '<div mbsc-calendar-today></div>' +
           '<div mbsc-calendar-next></div>' +
           '<label><input id="md-timezone-input" mbsc-input data-dropdown="true" data-input-style="box" /></label>' +
           '<select id="md-timezone-select">' +

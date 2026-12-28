@@ -424,6 +424,7 @@ export default {
 
     popup = mobiscroll.popup('#demo-work-order-popup', {
       display: 'bottom',
+      closeOnOverlayClick: false,
       contentPadding: false,
       fullScreen: true,
       scrollLock: false,

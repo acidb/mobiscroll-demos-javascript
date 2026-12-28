@@ -334,13 +334,13 @@ export default {
 
     // Sign in
     calendarElm.addEventListener('click', function (ev) {
-      if (ev.target.id === 'outlook-cal-sign-in') {
+      if (ev.target.closest('#outlook-cal-sign-in')) {
         if (!outlookCalendarSync.isSignedIn()) {
           outlookCalendarSync.signIn().catch(onError);
         }
-      } else if (ev.target.id === 'outlook-cal-today') {
+      } else if (ev.target.closest('#outlook-cal-today')) {
         inst.navigate(new Date());
-      } else if (ev.target.id === 'outlook-cal-get-calendars') {
+      } else if (ev.target.closest('#outlook-cal-get-calendars')) {
         popup.open();
       }
     });
@@ -365,7 +365,7 @@ export default {
 
     // Sign out
     popupElm.addEventListener('click', function (ev) {
-      if (ev.target.id === 'outlook-cal-sign-out') {
+      if (ev.target.closest('#outlook-cal-sign-out')) {
         outlookCalendarSync.signOut().catch(onError);
       }
     });

@@ -14,19 +14,30 @@ export default {
     var formatDate = mobiscroll.formatDate;
 
     function selectEvents(events) {
-      list.innerHTML = events
-        .map(function (e) {
-          return '<li>' + e.title + '</li>';
-        })
-        .join('');
+      list.innerHTML = '';
+      events.forEach(function (e) {
+        var item = document.createElement('li');
+        item.appendChild(document.createTextNode(e.title));
+        list.appendChild(item);
+      });
       calendar.setSelectedEvents(events);
     }
 
+    function isSelected(event) {
+      // The days of a repeating event have the same id
+      return calendar.getSelectedEvents().some(function (e) {
+        return e.id === event.id && +new Date(e.start) === +new Date(event.start);
+      });
+    }
+
     function updateSelectedEvents() {
-      var selectedEvents = calendar.getSelectedEvents();
-      var events = selectedEvents.length === 0 && selectedEvent ? [selectedEvent] : selectedEvents;
+      var events = selectedEvent ? [selectedEvent] : calendar.getSelectedEvents();
       var newEvents = [];
       var updatedEvents = [];
+
+      if (events.length === 0) {
+        return;
+      }
 
       events.forEach(function (event) {
         var newEvent;
@@ -53,13 +64,16 @@ export default {
       selectEvents([]);
 
       mobiscroll.toast({
-        message: "All selected event's color changed to orange",
+        message: "All selected events' color changed to orange",
       });
     }
 
     function deleteSelectedEvents() {
-      var selectedEvents = calendar.getSelectedEvents();
-      var events = selectedEvents.length === 0 && selectedEvent ? [selectedEvent] : selectedEvents;
+      var events = selectedEvent ? [selectedEvent] : calendar.getSelectedEvents();
+
+      if (events.length === 0) {
+        return;
+      }
 
       confirmOpen = true;
 
@@ -71,7 +85,7 @@ export default {
           })
           .join(', '),
         okText: 'Delete',
-        callback: function (result) {
+        onClose: function (result) {
           if (result) {
             var updatedEvents = [];
             var deletedEvents = [];
@@ -116,12 +130,13 @@ export default {
       onEventDelete: function () {
         if (!confirmOpen) {
           deleteSelectedEvents();
-          return false;
         }
+        return false;
       },
       onEventRightClick: function (args) {
         args.domEvent.preventDefault();
-        selectedEvent = args.event;
+        // The menu acts on the selected events, or on this event if it is not one of them
+        selectedEvent = isSelected(args.event) ? undefined : args.event;
         menu.setOptions({
           anchor: args.domEvent.target,
         });
@@ -152,6 +167,7 @@ export default {
       onClose: function () {
         // Clear selection
         menu.setVal(null);
+        selectedEvent = undefined;
       },
     });
 

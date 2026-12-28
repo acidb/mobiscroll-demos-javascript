@@ -587,14 +587,6 @@ export default {
         hoveredResource = args.resource.id;
         hoveredCellEventCount = args.events.length;
       },
-      onEventCreate: function () {
-        if (hoveredCellEventCount >= 4) {
-          mobiscroll.toast({
-            message: 'Task limit reached',
-          });
-          return false;
-        }
-      },
       data: myEvents,
       resources: myResources,
     });

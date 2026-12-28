@@ -24,9 +24,19 @@ export default {
       return eventTitles;
     }
 
+    function isSelected(event) {
+      // The days of a repeating event have the same id
+      return calendar.getSelectedEvents().some(function (e) {
+        return e.id === event.id && +new Date(e.start) === +new Date(event.start);
+      });
+    }
+
     function deleteSelectedEvents() {
-      var selectedEvents = calendar.getSelectedEvents();
-      var events = selectedEvents.length == 0 && selectedEvent ? [selectedEvent] : selectedEvents;
+      var events = selectedEvent ? [selectedEvent] : calendar.getSelectedEvents();
+
+      if (events.length === 0) {
+        return;
+      }
 
       confirmOpen = true;
 
@@ -34,7 +44,7 @@ export default {
         title: 'Are you sure you want to delete the following events?',
         message: getSelectedEventTitles(events).join(', '),
         okText: 'Delete',
-        callback: function (result) {
+        onClose: function (result) {
           if (result) {
             var eventsToDelete = [];
             var eventsToUpdate = [];
@@ -64,37 +74,40 @@ export default {
     }
 
     function updateSelectedEvents() {
-      var selectedEvents = calendar.getSelectedEvents();
-      var events = selectedEvents.length == 0 && selectedEvent ? [selectedEvent] : selectedEvents;
-      var eventsToUpdate = [];
+      var events = selectedEvent ? [selectedEvent] : calendar.getSelectedEvents();
       var newEvents = [];
+      var updatedEvents = [];
 
-      for (var i = 0; i < events.length; ++i) {
-        var event = events[i];
+      if (events.length === 0) {
+        return;
+      }
+
+      events.forEach(function (event) {
+        var newEvent;
+        var updatedEvent;
         if (event.recurring) {
-          var origEvent = event.original;
-          var exc = origEvent.recurringException || [];
-          var newEvent = event;
-
-          newEvent.recurring = undefined;
+          newEvent = Object.assign({}, event);
           newEvent.color = 'orange';
           newEvent.id += '_' + formatDate('YYYY-MM-DD', event.start);
+          newEvent.recurring = undefined;
           newEvents.push(newEvent);
-
-          exc.push(event.start);
-          origEvent.recurringException = exc;
-          eventsToUpdate.push(origEvent);
+          updatedEvent = event.original;
+          updatedEvent.recurringException = updatedEvent.recurringException || [];
+          updatedEvent.recurringException.push(event.start);
+          updatedEvents.push(updatedEvent);
         } else {
-          event.color = 'orange';
-          eventsToUpdate.push(event);
+          updatedEvent = Object.assign({}, event);
+          updatedEvent.color = 'orange';
+          updatedEvents.push(updatedEvent);
         }
-      }
-      calendar.updateEvent(eventsToUpdate);
+      });
+
+      calendar.updateEvent(updatedEvents);
       calendar.addEvent(newEvents);
       selectEvents([]);
 
       mobiscroll.toast({
-        message: "All selected event's color changed to orange",
+        message: "All selected events' color changed to orange",
       });
     }
 
@@ -131,16 +144,17 @@ export default {
       onEventDelete: function () {
         if (!confirmOpen) {
           deleteSelectedEvents();
-          return false;
         }
+        return false;
       },
       onPageLoading: function (args) {
         firstDay = args.firstDay;
         lastDay = args.lastDay;
       },
       onEventRightClick: function (args) {
-        selectedEvent = args.event;
         args.domEvent.preventDefault();
+        // The menu acts on the selected events, or on this event if it is not one of them
+        selectedEvent = isSelected(args.event) ? undefined : args.event;
         menu.setOptions({
           anchor: args.domEvent.target,
         });
@@ -168,6 +182,7 @@ export default {
       onClose: function () {
         // Clear selection
         menu.setVal();
+        selectedEvent = undefined;
       },
     });
 
@@ -201,11 +216,11 @@ export default {
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `
-<div mbsc-page>
+<div mbsc-page class="md-bulk-operations">
     <div class="mbsc-grid mbsc-no-padding">
         <div class="mbsc-row">
             <div class="mbsc-col-sm-9 mbsc-push-sm-3">
-                <div id="demo-multiple-event-selection" class="md-bulk-operations"></div>
+                <div id="demo-multiple-event-selection" class="md-bulk-operations-border"></div>
                 <input id="context-menu-input" type="hidden" />
                 <select id="demo-context-menu">
                     <option value="update">Update</option>
@@ -229,7 +244,7 @@ export default {
   `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.md-bulk-operations {
+.md-bulk-operations-border {
     border-left: 1px solid #ccc;
 }
 

@@ -1431,7 +1431,8 @@ export default {
     });
 
     calendarElm.addEventListener('click', function (event) {
-      if (event.target.matches('#demo-filter-button')) {
+      var filterButton = event.target.closest('#demo-filter-button');
+      if (filterButton) {
         // Create resource checkbox list
         var checkboxes = '';
         myResources.forEach(function (site) {
@@ -1453,13 +1454,13 @@ export default {
           checkbox.checked = filters[checkboxElm.value];
         });
 
-        popup.setOptions({ anchor: event.target });
+        popup.setOptions({ anchor: filterButton });
         popup.open();
       }
     });
 
     calendarElm.addEventListener('click', function (event) {
-      if (event.target.matches('#demo-reset-filters')) {
+      if (event.target.closest('#demo-reset-filters')) {
         searchQuery = '';
 
         document.getElementById('demo-search-input').value = '';

@@ -48,21 +48,22 @@ export default {
     }
 
     function getSortArrow(column, day) {
-      if (sortColumn === column && day == sortDay) {
+      if (sortColumn === column && day === sortDay) {
         return sortDirection === 'asc' ? 'asc' : sortDirection === 'desc' ? 'desc' : 'def';
       }
       return 'def';
     }
 
-    function getBusyHours(resource, startOfDay) {
-      var endOfDay = startOfDay + 86400000;
-      return myEvents.reduce(function (total, event) {
+    function getBusyHours(resource, timestamp) {
+      var startOfDay = new Date(timestamp);
+      var endOfDay = new Date(startOfDay.getFullYear(), startOfDay.getMonth(), startOfDay.getDate() + 1);
+      return myEvents.reduce(function (totalHours, event) {
         if (event.resource === resource.id) {
-          var eventStart = Math.max(startOfDay, new Date(event.start).getTime());
-          var eventEnd = Math.min(endOfDay, new Date(event.end).getTime());
-          return eventStart < eventEnd ? total + (eventEnd - eventStart) / (1000 * 60 * 60) : total;
+          var eventStart = Math.max(+startOfDay, +new Date(event.start));
+          var eventEnd = Math.min(+endOfDay, +new Date(event.end));
+          return totalHours + (eventStart < eventEnd ? (eventEnd - eventStart) / (60 * 60 * 1000) : 0);
         }
-        return total;
+        return totalHours;
       }, 0);
     }
 
@@ -80,28 +81,33 @@ export default {
     }
 
     function sortResources(column, day) {
-      if (sortColumn === column && day === sortDay) {
-        sortDirection = sortDirection === 'asc' ? 'desc' : sortDirection === 'desc' ? 'def' : 'asc';
-      } else {
-        sortColumn = column;
-        sortDirection = 'asc';
+      if (column) {
+        if (sortColumn === column && day === sortDay) {
+          sortDirection = sortDirection === 'asc' ? 'desc' : sortDirection === 'desc' ? 'def' : 'asc';
+        } else {
+          sortColumn = column;
+          sortDirection = 'asc';
+        }
+        sortDay = day;
       }
-      sortDay = day;
 
-      myResources.forEach(function (resource) {
-        resource.busyHours = getBusyHours(resource, day) - 24;
-      });
-      calendar.setOptions({ resources: myResources });
+      if (sortDay) {
+        // Precalculate busy hours for the clicked day
+        myResources.forEach(function (resource) {
+          resource.busyHours = getBusyHours(resource, sortDay);
+        });
+      }
 
       myResources.sort(function (a, b) {
         if (sortDirection === 'asc') {
-          return a[column] > b[column] ? 1 : -1;
+          return a[sortColumn] > b[sortColumn] ? 1 : -1;
         }
         if (sortDirection === 'desc') {
-          return a[column] < b[column] ? 1 : -1;
+          return a[sortColumn] < b[sortColumn] ? 1 : -1;
         }
         return a.id - b.id;
       });
+
       calendar.setOptions({ resources: myResources.slice() });
     }
 
@@ -163,6 +169,7 @@ export default {
         return (
           '<div class="mds-resource-sort-header mds-resource-sort-' +
           getSortArrow('busyHours', timestamp) +
+          (data.isActive ? ' mds-resource-sort-today' : '') +
           '" data-sort="busyHours" data-day="' +
           timestamp +
           '">' +
@@ -212,7 +219,7 @@ export default {
       if (target) {
         var sortColumn = target.getAttribute('data-sort');
         var selectedDay = target.getAttribute('data-day');
-        sortResources(sortColumn, selectedDay);
+        sortResources(sortColumn, selectedDay ? +selectedDay : undefined);
       }
     });
 
@@ -300,6 +307,11 @@ export default {
   line-height: 25px;
   padding: 0 5px;
   font-size: 14px;
+}
+
+.mds-resource-sort-today {
+  color: var(--mbsc-eventcalendar-accent);
+  font-weight: 600;
 }
 
 .mds-resource-sort-header::after {

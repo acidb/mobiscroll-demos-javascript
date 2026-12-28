@@ -13,7 +13,9 @@ export default {
     var popup = mobiscroll.popup('#my-popup', {
       buttons: ['set', 'cancel'],
       display: 'anchored',
+      closeOnOverlayClick: false,
       contentPadding: false,
+      fullScreen: true,
       responsive: {
         medium: {
           display: 'anchored',
@@ -24,7 +26,7 @@ export default {
       },
     });
 
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (event) {
       popup.setOptions({
         anchor: event.target,
       });

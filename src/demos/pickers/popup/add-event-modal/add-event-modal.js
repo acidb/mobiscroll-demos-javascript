@@ -62,6 +62,7 @@ export default {
 
     var popup = mobiscroll.popup('#demo-add-event-popup', {
       width: 400,
+      closeOnOverlayClick: false,
       contentPadding: false,
       headerText: 'Add new event',
       display: 'center',
@@ -75,8 +76,8 @@ export default {
             var newEvent = {
               title: eventTitle.value,
               description: eventDescription.value,
-              allDay: eventAllDay.value,
-              status: eventStatus.value,
+              allDay: eventAllDay.checked,
+              status: eventStatus.checked ? 'busy' : 'free',
               start: eventTimes[0],
               end: eventTimes[1] || eventTimes[0],
             };
@@ -90,7 +91,6 @@ export default {
           cssClass: 'mbsc-popup-button-primary',
         },
       ],
-      showOverlay: false,
     });
 
     var range = mobiscroll.datepicker('#demo-event-date', {
@@ -112,6 +112,7 @@ export default {
     });
 
     document.getElementById('demo-popup-add-btn').addEventListener('click', function () {
+      range.setOptions({ controls: ['calendar', 'time'] });
       range.setVal([new Date(), new Date()]);
       mobiscroll.getInst(eventTitle).value = 'New Event';
       mobiscroll.getInst(eventDescription).value = '';

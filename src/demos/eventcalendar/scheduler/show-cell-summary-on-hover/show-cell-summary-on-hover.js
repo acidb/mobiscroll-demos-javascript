@@ -196,9 +196,9 @@ export default {
       ],
       onCellHoverIn: function (args) {
         var endDate = new Date(args.date);
-        endDate.setHours(endDate.getHours() + 1);
-        var date = mobiscroll.formatDate('DDDD MMM D, YYYY, HA - ', args.date);
-        var time = mobiscroll.formatDate('HA', endDate);
+        endDate.setMinutes(endDate.getMinutes() + 30);
+        var date = mobiscroll.formatDate('DDDD MMM D, YYYY, h:mm A - ', args.date);
+        var time = mobiscroll.formatDate('h:mm A', endDate);
 
         cellDate.textContent = date + time;
         cellEventNr.textContent = args.events ? args.events.length : 0;

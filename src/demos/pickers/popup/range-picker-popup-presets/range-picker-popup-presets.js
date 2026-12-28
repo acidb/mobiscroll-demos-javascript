@@ -135,12 +135,12 @@ export default {
     });
 
     document.addEventListener('click', function (e) {
-      if (e.target && e.target.classList.contains('apply-button')) {
+      if (e.target.closest('.apply-button')) {
         var date = calendar.getVal();
 
         setInputValue(date[0], date[1] || date[0], calendar.s.dateFormat);
         popup.close();
-      } else if (e.target && e.target.classList.contains('cancel-button')) {
+      } else if (e.target.closest('.cancel-button')) {
         popup.close();
       }
     });

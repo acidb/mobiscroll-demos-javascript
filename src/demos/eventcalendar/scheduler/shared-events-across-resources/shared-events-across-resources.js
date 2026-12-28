@@ -134,6 +134,7 @@ export default {
 
     var popup = mobiscroll.popup('#demo-shared-events-popup', {
       display: 'anchored',
+      closeOnOverlayClick: false,
       contentPadding: false,
       touchUi: false,
       width: 350,

@@ -14,7 +14,7 @@ export default {
 
     var googleCalendarSync = mobiscroll.googleCalendarSync;
     var CALENDAR_ID = 'theacidmedia.net_8l6v679q5j2f7q8lpmcjr4mm3k@group.calendar.google.com';
-    var cont = document.getElementById('demo-google-calendar-cont');
+    var cont = document.getElementById('demo-google-cal');
     var view = 'month';
     var firstDay;
     var lastDay;

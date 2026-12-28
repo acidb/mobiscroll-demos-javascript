@@ -332,6 +332,7 @@ export default {
 
     var addEditPopup = mobiscroll.popup('#crud-add-edit-popup', {
       display: 'bottom',
+      closeOnOverlayClick: false,
       contentPadding: false,
       fullScreen: true,
       scrollLock: false,

@@ -40,5 +40,8 @@ export default {
         <input mbsc-input data-label="Fax" type="text" placeholder="Fax" />
     </label>
 </div>
+<label>
+    <input mbsc-checkbox data-label="Deduct Product/Consumable From Store" data-description="Remove the Product/Consumable from your store by work order product" type="checkbox" checked />
+</label>
   `,
 };

@@ -45,6 +45,14 @@ export default {
           name: 'Yellow Hall',
         },
       ],
+      extendDefaultEvent: function () {
+        return {
+          title: 'New class',
+          prof: 'Stacia Jaden',
+          class: 'Junior',
+          color: '#ff0000',
+        };
+      },
       renderTimelineDay: function (day) {
         var date = day.date;
         return (
@@ -63,12 +71,12 @@ export default {
           '<div class="md-timetable-event-title">' +
           args.title +
           '</div>' +
-          '<div class="md-timetable-event-info">Prof: ' +
+          '<div class="md-timetable-event-prop">Prof. ' +
           args.original.prof +
           '</div>' +
-          '<div class="md-timetable-event-info">Year: ' +
+          '<div class="md-timetable-event-class">' +
           args.original.class +
-          '</div>'
+          ' year</div>'
         );
       },
     });

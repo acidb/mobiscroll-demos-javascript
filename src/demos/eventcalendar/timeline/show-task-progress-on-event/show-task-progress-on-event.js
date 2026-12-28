@@ -306,6 +306,7 @@ export default {
 
     addEditPopup = mobiscroll.popup('#demo-add-edit-popup', {
       display: 'bottom',
+      closeOnOverlayClick: false,
       contentPadding: false,
       fullScreen: true,
       scrollLock: false,

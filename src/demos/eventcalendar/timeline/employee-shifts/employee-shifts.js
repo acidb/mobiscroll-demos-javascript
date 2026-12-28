@@ -673,6 +673,7 @@ export default {
 
     var addEditPopup = mobiscroll.popup('#demo-employee-shifts-popup', {
       display: 'bottom',
+      closeOnOverlayClick: false,
       contentPadding: false,
       fullScreen: true,
       responsive: {
