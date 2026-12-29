@@ -386,6 +386,7 @@ export default {
     });
 
     eventColorElm.addEventListener('click', function () {
+      selectedColor = eventColor;
       highlightColor(eventColor || '');
       eventColorPicker.open();
     });
