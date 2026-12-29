@@ -175,6 +175,10 @@ export default {
             text: 'Add',
             keyCode: 'enter',
             handler: function () {
+              var date = range.getVal() || [];
+              // If a date is missing, use the other one, or the event's own dates
+              tempEvent.start = date[0] || date[1] || tempEvent.start;
+              tempEvent.end = date[1] || date[0] || tempEvent.end;
               calendar.updateEvent(tempEvent);
               deleteEvent = false;
 
@@ -213,22 +217,23 @@ export default {
 
       // Set popup header text and buttons for editing
       popup.setOptions({
-        headerText: 'Edit event',
+        headerText: 'Edit work order',
         buttons: [
           'cancel',
           {
             text: 'Save',
             keyCode: 'enter',
             handler: function () {
-              var date = range.getVal();
+              var date = range.getVal() || [];
               var updatedEvent = {
                 id: ev.id,
                 title: titleInput.value,
                 location: locationInput.value,
                 cost: +billInput.value || 0,
                 notes: notesTextarea.value,
-                start: date[0],
-                end: date[1],
+                // If a date is missing, use the other one, or the event's own dates
+                start: date[0] || date[1] || ev.start,
+                end: date[1] || date[0] || ev.end,
                 color: ev.color,
                 resource: ev.resource,
               };
@@ -465,6 +470,19 @@ export default {
       tempEvent.notes = ev.target.value;
     });
 
+    resourceCont.addEventListener('change', function (ev) {
+      // Update current event's resources
+      var val = ev.target.getAttribute('data-value');
+      var resources = [].concat(tempEvent.resource).filter(function (value) {
+        return value !== val;
+      });
+
+      if (ev.target.checked) {
+        resources.push(val);
+      }
+      tempEvent.resource = resources;
+    });
+
     range = mobiscroll.datepicker('#work-order-date', {
       controls: ['time'],
       select: 'range',
@@ -475,12 +493,6 @@ export default {
       stepMinute: 30,
       minTime: '06:00',
       maxTime: '22:00',
-      onChange: function (args) {
-        var date = args.value;
-        // Update event's start date
-        tempEvent.start = date[0];
-        tempEvent.end = date[1];
-      },
     });
 
     deleteButton.addEventListener('click', function () {
@@ -523,7 +535,7 @@ export default {
           for (var k = 0; k < resource.children.length; ++k) {
             var r = resource.children[k];
             checkboxes +=
-              '<label class="work-order-checkbox-label"><input class="work-order-checkbox" data-value="' +
+              '<label class="md-work-order-checkbox-label"><input class="work-order-checkbox" data-value="' +
               r.id +
               '" type="checkbox" mbsc-checkbox data-theme="material" data-label="' +
               r.name +

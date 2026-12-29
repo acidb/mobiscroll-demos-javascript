@@ -10,13 +10,11 @@ export default {
 
     mobiscroll.datepicker('#demo-external-input', {
       controls: ['date'],
-      display: 'anchored',
     });
 
     mobiscroll.datepicker('#demo-one-input', {
       controls: ['date'],
       showRangeLabels: true,
-      display: 'anchored',
     });
 
     var inlinePicker = mobiscroll.datepicker('#demo-init-inline', {

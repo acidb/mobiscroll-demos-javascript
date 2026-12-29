@@ -41,7 +41,7 @@ export default {
     var dateObj = mobiscroll.eventcalendar('#demo-date-type-obj', {
       // drag,
       view: {
-        scheduler: { type: 'week' },
+        timeline: { type: 'day' },
       },
       resources: myResources,
       data: [
@@ -77,7 +77,7 @@ export default {
     var dateMoment = mobiscroll.eventcalendar('#demo-date-type-moment', {
       // drag,
       view: {
-        scheduler: { type: 'week' },
+        timeline: { type: 'day' },
       },
       resources: myResources,
       data: [

@@ -10,34 +10,33 @@ export default {
 
     var bottomPopup = mobiscroll.popup('#demo-popup-bottom', {
       display: 'bottom',
-      buttons: ['ok', 'cancel'],
+      buttons: ['cancel', 'ok'],
     });
 
     var leftPopup = mobiscroll.popup('#demo-popup-left', {
       display: 'left',
-      buttons: ['ok', 'cancel'],
+      buttons: ['cancel', 'ok'],
     });
 
     var rightPopup = mobiscroll.popup('#demo-popup-right', {
       display: 'right',
-      buttons: ['ok', 'cancel'],
+      buttons: ['cancel', 'ok'],
     });
 
     var topPopup = mobiscroll.popup('#demo-popup-top', {
       display: 'top',
-      buttons: ['ok', 'cancel'],
+      buttons: ['cancel', 'ok'],
     });
 
     var centerPopup = mobiscroll.popup('#demo-popup-center', {
       display: 'center',
-      buttons: ['ok', 'cancel'],
-      touchUi: false,
+      buttons: ['cancel', 'ok'],
     });
 
     var anchoredPopup = mobiscroll.popup('#demo-popup-anchored', {
       display: 'anchored',
       anchor: document.getElementById('demo-popup-anchored-btn'),
-      buttons: ['ok', 'cancel'],
+      buttons: ['cancel', 'ok'],
     });
 
     document.getElementById('demo-popup-bottom-btn').addEventListener('click', function () {

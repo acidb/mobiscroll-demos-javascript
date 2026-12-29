@@ -28,15 +28,6 @@ export default {
       onOpen: function () {
         // Your custom event handler goes here
       },
-      onPageChange: function () {
-        // Your custom event handler goes here
-      },
-      onPageLoaded: function () {
-        // Use it to inject custom markup & attach custom listeners
-      },
-      onPageLoading: function () {
-        // Use it to load data on demand
-      },
       onTempChange: function () {
         // Logic for temporary value change
       },

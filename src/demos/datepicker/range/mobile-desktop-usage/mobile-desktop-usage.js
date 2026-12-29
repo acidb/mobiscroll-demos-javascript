@@ -33,14 +33,12 @@ export default {
       showRangeLabels: true,
     });
 
-    var inlineInst = mobiscroll.datepicker('#demo-mobile-picker-inline', {
+    mobiscroll.datepicker('#demo-mobile-picker-inline', {
       controls: ['calendar'],
       select: 'range',
       showRangeLabels: true,
       display: 'inline',
     });
-
-    inlineInst.setVal([now, week]);
 
     document.getElementById('show-mobile-date-picker').addEventListener('click', function () {
       instance.open();

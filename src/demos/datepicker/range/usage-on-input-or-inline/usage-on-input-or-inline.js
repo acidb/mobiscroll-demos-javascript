@@ -11,19 +11,16 @@ export default {
     mobiscroll.datepicker('#demo-external-input', {
       controls: ['calendar'],
       select: 'range',
-      display: 'anchored',
     });
 
     mobiscroll.datepicker('#demo-one-input', {
       controls: ['calendar'],
       select: 'range',
-      display: 'anchored',
     });
 
     mobiscroll.datepicker('#demo-start-end', {
       controls: ['calendar'],
       select: 'range',
-      display: 'anchored',
       startInput: '#demo-init-start',
       endInput: '#demo-init-end',
     });
