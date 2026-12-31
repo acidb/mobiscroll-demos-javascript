@@ -372,13 +372,14 @@ export default {
     });
 
     eventDeleteButtonElm.addEventListener('click', function () {
-      calendar.removeEvent(editedEvent);
+      var deletedEvent = editedEvent;
+      calendar.removeEvent(deletedEvent);
       addEditPopup.close();
 
       mobiscroll.snackbar({
         button: {
           action: function () {
-            calendar.addEvent(editedEvent);
+            calendar.addEvent(deletedEvent);
           },
           text: 'Undo',
         },

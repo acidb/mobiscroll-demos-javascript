@@ -31,6 +31,8 @@ export default {
       { id: 20, name: 'Resource 20', color: '#FF33F6' },
     ];
 
+    var lastRequest = 0;
+
     mobiscroll.eventcalendar('#demo-load-events-on-scroll', {
       view: {
         scheduler: {
@@ -42,6 +44,7 @@ export default {
       groupBy: 'date',
       resources: resources,
       onVirtualLoading: function (args, inst) {
+        var request = ++lastRequest;
         var start = mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewStart);
         var end = mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewEnd);
 
@@ -55,6 +58,11 @@ export default {
             '&rend=' +
             args.resourceEnd,
           function (data) {
+            // Skip outdated answers: only the last request counts
+            if (request !== lastRequest) {
+              return;
+            }
+
             inst.setEvents(data.events);
 
             mobiscroll.toast({
