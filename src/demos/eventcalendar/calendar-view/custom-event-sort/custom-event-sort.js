@@ -11,6 +11,7 @@ export default {
 
     mobiscroll.eventcalendar('#demo-custom-event-sort', {
       // drag,
+      height: 270,
       view: {
         calendar: {
           type: 'week',

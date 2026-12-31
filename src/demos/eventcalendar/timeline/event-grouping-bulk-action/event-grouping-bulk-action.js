@@ -2849,7 +2849,7 @@ export default {
 
             // Restore collapsed state
             var newYear = new Date(eventsToUpdate[0].start).getFullYear();
-            var newQuarter = Math.floor(new Date(eventsToUpdate[0].start).getMonth() / 3) + 1;
+            var newQuarter = Math.floor(new Date(eventsToUpdate[0].start).getMonth() / 3);
 
             var newGroupedEvent = groupedEvents.find(function (ge) {
               return ge.resource === resourceId && ge.clientGroup === clientGroupName && ge.year === newYear && ge.quarter === newQuarter;

@@ -21,6 +21,7 @@ export default {
     var startDate;
     var endDate;
     var calendarIds = [];
+    var myResources = [];
     var events = [];
     var readonlyCals = [];
     var debounce;
@@ -49,22 +50,22 @@ export default {
     }
 
     function loadEvents(checked, calendarId) {
-      var newResources;
       if (checked) {
         var newResource = calendarData[calendarId];
-        newResources = inst.s.resources.slice();
+        var newResources = myResources.slice();
         newResources.push({ id: calendarId, name: newResource.name, color: newResource.color });
-        inst.setOptions({ resources: newResources });
+        myResources = newResources;
+        inst.setOptions({ resources: myResources });
         calendarIds.push(calendarId);
       } else {
         var index = calendarIds.indexOf(calendarId);
         if (index !== -1) {
           calendarIds.splice(index, 1);
         }
-        newResources = inst.s.resources.filter(function (c) {
+        myResources = myResources.filter(function (c) {
           return c.id !== calendarId;
         });
-        inst.setOptions({ resources: newResources });
+        inst.setOptions({ resources: myResources });
       }
       if (calendarIds.length === 0) {
         events = [];
@@ -110,7 +111,7 @@ export default {
       googleCalendarSync
         .getCalendars()
         .then(function (calendars) {
-          var myResources = [];
+          myResources = [];
           var calList = '';
 
           calendars.sort(function (c) {
