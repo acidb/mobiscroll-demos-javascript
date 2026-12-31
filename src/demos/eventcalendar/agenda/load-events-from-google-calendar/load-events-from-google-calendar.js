@@ -17,6 +17,7 @@ export default {
     var currentView = 'agenda';
     var firstDay;
     var lastDay;
+    var lastRequest = 0;
     var loader;
 
     function showLoader() {
@@ -33,14 +34,24 @@ export default {
     }
 
     function loadEvents() {
+      var request = ++lastRequest;
       showLoader();
       googleCalendarSync
         .getEvents(CALENDAR_ID, firstDay, lastDay)
         .then(function (resp) {
+          // Skip outdated answers: only the last request counts
+          if (request !== lastRequest) {
+            return;
+          }
+
           hideLoader();
           calendar.setEvents(resp);
         })
-        .catch(onError);
+        .catch(function (error) {
+          if (request === lastRequest) {
+            onError(error);
+          }
+        });
     }
 
     function onError(resp) {
