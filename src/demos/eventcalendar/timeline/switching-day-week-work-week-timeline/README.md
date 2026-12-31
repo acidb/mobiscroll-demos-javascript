@@ -56,7 +56,7 @@ By dynamically changing the options you can set the level of detail you want to 
 - **Date positioning** Events are positioned by their assigned resource, date, start time, and end time.
 - **Event interaction** Events highlight on hover.
 - **Event selection** Clicking an event selects and highlights it.
-- **Moving and creating events** Events can be dragged and resized, and created by double-clicking the timeline or by clicking and dragging across a time range. While the pointer moves over the time grid, the strip with the hours shows the time under it, in 15-minute increments. In the gray areas this fails, and a message says "Can't schedule outside of working hours".
+- **Moving and creating events** Events can be dragged and resized, and created by double-clicking the timeline or by clicking and dragging across a time range. While the pointer moves over the time grid, the strip with the hours shows the time under it, in 15-minute increments. In the gray areas, creating, moving and resizing fail, and a message says "Can't schedule outside of working hours".
 - **Scrolling** The timeline scrolls horizontally through the hours, and vertically when the calendar has a fixed height that is too small for its rows.
 
 ## Best for
