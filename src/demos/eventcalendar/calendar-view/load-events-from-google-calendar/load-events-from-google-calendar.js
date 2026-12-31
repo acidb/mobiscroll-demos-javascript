@@ -47,8 +47,10 @@ export default {
     }
 
     function onError(resp) {
+      var error = resp && (resp.error || (resp.result && resp.result.error && resp.result.error.message));
+
       mobiscroll.toast({
-        message: resp.error ? resp.error : resp.result.error.message,
+        message: typeof resp === 'string' ? resp : error || 'An error occurred',
       });
     }
 
@@ -72,10 +74,12 @@ export default {
           firstDay = new Date(start.getFullYear(), start.getMonth(), start.getDate() - 7);
           lastDay = new Date(end.getFullYear(), end.getMonth(), end.getDate() + 7);
         }
+
+        loadEvents();
       },
       renderHeader: function () {
         return (
-          '<div mbsc-calendar-nav></div>' +
+          '<div mbsc-calendar-nav class="google-cal-header-nav"></div>' +
           '<div class="md-spinner">' +
           '<div class="md-spinner-blade"></div>' +
           '<div class="md-spinner-blade"></div>' +

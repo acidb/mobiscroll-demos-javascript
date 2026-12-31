@@ -45,6 +45,15 @@ export default {
       }
     }
 
+    function toggleEditing(isEditable) {
+      inst.setOptions({
+        clickToCreate: isEditable,
+        dragToCreate: isEditable,
+        dragToMove: isEditable,
+        dragToResize: isEditable,
+      });
+    }
+
     function loadEvents(checked, calendarId) {
       if (checked) {
         calendarIds.push(calendarId);
@@ -126,6 +135,8 @@ export default {
 
     function onSignedOut() {
       toggleContainers(false);
+      mobiscroll.getInst(editButton).checked = false;
+      toggleEditing(false);
       calendarIds = [];
       calendarData = [];
       events = [];
@@ -134,8 +145,10 @@ export default {
     }
 
     function onError(resp) {
+      var error = resp && (resp.error || (resp.result && resp.result.error && resp.result.error.message));
+
       mobiscroll.toast({
-        message: resp.error ? resp.error : resp.result.error.message,
+        message: typeof resp === 'string' ? resp : error || 'An error occurred',
       });
     }
 
@@ -304,13 +317,7 @@ export default {
 
     // Edit click
     editButton.addEventListener('change', function (ev) {
-      var isEditable = ev.target.checked;
-      inst.setOptions({
-        clickToCreate: isEditable,
-        dragToCreate: isEditable,
-        dragToMove: isEditable,
-        dragToResize: isEditable,
-      });
+      toggleEditing(ev.target.checked);
     });
 
     // Sign out
@@ -332,7 +339,7 @@ export default {
   markup: `
 <div mbsc-page class="md-sync-events-google-cont">
     <div class="md-sync-events-google-menu mbsc-hidden">
-        <div aria-hidden="true" id="demo-logged-out-cont">
+        <div id="demo-logged-out-cont">
             <div class="mbsc-form-group-inset mbsc-align-center">
                 <p class="mbsc-italic mbsc-txt-muted">Log into your Google account to view and edit your Google Calendar events</p>
                 <button id="demo-google-cal-sign-in" class="mbsc-reset md-sync-events-google-button">Sign in with Google</button>
@@ -362,6 +369,7 @@ export default {
   // eslint-disable-next-line es5/no-template-literals
   css: `
 .md-sync-events-google-cont.mbsc-page {
+    position: relative;
     display: flex;
     height: 600px;
 }

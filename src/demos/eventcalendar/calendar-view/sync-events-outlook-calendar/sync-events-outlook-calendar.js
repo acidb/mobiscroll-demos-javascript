@@ -41,6 +41,15 @@ export default {
       }
     }
 
+    function toggleEditing(isEditable) {
+      inst.setOptions({
+        clickToCreate: isEditable,
+        dragToCreate: isEditable,
+        dragToMove: isEditable,
+        dragToResize: isEditable,
+      });
+    }
+
     function loadEvents(checked, calendarId) {
       if (checked) {
         loadingEvents(true);
@@ -66,6 +75,13 @@ export default {
         });
         inst.setEvents(events);
       }
+    }
+
+    function restoreEvent(oldEvent) {
+      events = events.map(function (ev) {
+        return ev.id === oldEvent.id ? oldEvent : ev;
+      });
+      inst.setEvents(events);
     }
 
     function onSignedIn() {
@@ -121,6 +137,8 @@ export default {
 
     function onSignedOut() {
       toggleContainers(false);
+      mobiscroll.getInst(editButton).checked = false;
+      toggleEditing(false);
       calendarIds = [];
       calendarData = [];
       events = [];
@@ -242,11 +260,11 @@ export default {
                     });
                   })
                   .catch(function (error) {
-                    inst.updateEvent(args.oldEvent);
+                    restoreEvent(args.oldEvent);
                     onError(error);
                   });
               } else {
-                inst.updateEvent(args.oldEvent);
+                restoreEvent(args.oldEvent);
               }
             });
         }
@@ -299,13 +317,7 @@ export default {
 
     // Edit click
     editButton.addEventListener('change', function (ev) {
-      var isEditable = ev.target.checked;
-      inst.setOptions({
-        clickToCreate: isEditable,
-        dragToCreate: isEditable,
-        dragToMove: isEditable,
-        dragToResize: isEditable,
-      });
+      toggleEditing(ev.target.checked);
     });
 
     // Sign out
@@ -355,6 +367,7 @@ export default {
   // eslint-disable-next-line es5/no-template-literals
   css: `
 .md-sync-events-outlook-cont.mbsc-page {
+    position: relative;
     display: flex;
     height: 600px;
 }

@@ -39,6 +39,15 @@ export default {
       }
     }
 
+    function toggleEditing(isEditable) {
+      inst.setOptions({
+        clickToCreate: isEditable,
+        dragToCreate: isEditable,
+        dragToMove: isEditable,
+        dragToResize: isEditable,
+      });
+    }
+
     function loadEvents(checked, calendarId) {
       var newResources;
       if (checked) {
@@ -88,8 +97,10 @@ export default {
     }
 
     function onError(resp) {
+      var error = resp && (resp.error || (resp.result && resp.result.error && resp.result.error.message));
+
       mobiscroll.toast({
-        message: resp.error ? resp.error : resp.result.error.message,
+        message: typeof resp === 'string' ? resp : error || 'An error occurred',
       });
     }
 
@@ -166,6 +177,8 @@ export default {
     function onSignedOut() {
       toggleContainers(false);
       popup.close();
+      mobiscroll.getInst(editButton).checked = false;
+      toggleEditing(false);
       calendarIds = [];
       calendarData = [];
       events = [];
@@ -185,6 +198,7 @@ export default {
       dragToCreate: false,
       dragToMove: false,
       dragToResize: false,
+      dragBetweenResources: false,
       renderHeader: function () {
         return (
           '<div mbsc-calendar-nav class="md-sync-events-google-nav"></div>' +
@@ -252,7 +266,7 @@ export default {
                 inst.addEvent(resp);
                 events.push(resp);
                 mobiscroll.toast({
-                  message: 'Event created on "' + calendarData[calendarId].name + '" calendar',
+                  message: 'Event created in "' + calendarData[calendarId].name + '" calendar',
                 });
               })
               .catch(function (error) {
@@ -354,13 +368,7 @@ export default {
 
     // Edit click
     editButton.addEventListener('change', function (ev) {
-      var isEditable = ev.target.checked;
-      inst.setOptions({
-        clickToCreate: isEditable,
-        dragToCreate: isEditable,
-        dragToMove: isEditable,
-        dragToResize: isEditable,
-      });
+      toggleEditing(ev.target.checked);
     });
 
     // Sign out
@@ -394,7 +402,7 @@ export default {
     </div>
 
     <div class="mbsc-form-group-inset md-sync-events-google-inset">
-        <div class="mbsc-form-group-title">My calendars</div>
+        <div class="mbsc-form-group-title">My Calendars</div>
         <div id="google-cal-list"></div>
     </div>
     <div class="mbsc-form-group-inset">

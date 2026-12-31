@@ -40,6 +40,15 @@ export default {
       }
     }
 
+    function toggleEditing(isEditable) {
+      inst.setOptions({
+        clickToCreate: isEditable,
+        dragToCreate: isEditable,
+        dragToMove: isEditable,
+        dragToResize: isEditable,
+      });
+    }
+
     function loadEvents(checked, calendarId) {
       if (checked) {
         loadingEvents(true);
@@ -91,6 +100,13 @@ export default {
       mobiscroll.toast({
         message: resp.message,
       });
+    }
+
+    function restoreEvent(oldEvent) {
+      events = events.map(function (ev) {
+        return ev.id === oldEvent.id ? oldEvent : ev;
+      });
+      inst.setEvents(events);
     }
 
     function onSignedIn() {
@@ -165,6 +181,8 @@ export default {
     function onSignedOut() {
       toggleContainers(false);
       popup.close();
+      mobiscroll.getInst(editButton).checked = false;
+      toggleEditing(false);
       calendarIds = [];
       calendarData = [];
       events = [];
@@ -185,6 +203,7 @@ export default {
       dragToCreate: false,
       dragToMove: false,
       dragToResize: false,
+      dragBetweenResources: false,
       renderHeader: function () {
         return (
           '<div mbsc-calendar-nav class="md-sync-events-outlook-nav"></div>' +
@@ -252,7 +271,7 @@ export default {
                 inst.addEvent(resp);
                 events.push(resp);
                 mobiscroll.toast({
-                  message: 'Event created on "' + calendarData[calendarId].name + '" calendar',
+                  message: 'Event created in "' + calendarData[calendarId].name + '" calendar',
                 });
               })
               .catch(function (error) {
@@ -267,7 +286,7 @@ export default {
           mobiscroll
             .confirm({
               title: 'Are you sure you want to update this event?',
-              message: 'This action will affect your outlook Calendar event.',
+              message: 'This action will affect your Outlook Calendar event.',
               okText: 'Update',
             })
             .then(function (result) {
@@ -282,11 +301,11 @@ export default {
                     });
                   })
                   .catch(function (error) {
-                    inst.updateEvent(args.oldEvent);
+                    restoreEvent(args.oldEvent);
                     onError(error);
                   });
               } else {
-                inst.updateEvent(args.oldEvent);
+                restoreEvent(args.oldEvent);
               }
             });
         }
@@ -296,7 +315,7 @@ export default {
           mobiscroll
             .confirm({
               title: 'Are you sure you want to delete this event?',
-              message: 'This action will remove the event from your outlook Calendar as well.',
+              message: 'This action will remove the event from your Outlook Calendar as well.',
               okText: 'Delete',
             })
             .then(function (result) {
@@ -354,13 +373,7 @@ export default {
 
     // Edit click
     editButton.addEventListener('change', function (ev) {
-      var isEditable = ev.target.checked;
-      inst.setOptions({
-        clickToCreate: isEditable,
-        dragToCreate: isEditable,
-        dragToMove: isEditable,
-        dragToResize: isEditable,
-      });
+      toggleEditing(ev.target.checked);
     });
 
     // Sign out
@@ -394,7 +407,7 @@ export default {
     </div>
 
     <div class="mbsc-form-group-inset md-sync-events-outlook-inset">
-        <div class="mbsc-form-group-title">My calendars</div>
+        <div class="mbsc-form-group-title">My Calendars</div>
         <div id="outlook-cal-list"></div>
     </div>
     <div class="mbsc-form-group-inset">

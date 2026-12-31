@@ -908,7 +908,7 @@ export default {
         title: 'Fred',
         resource: 71,
         slot: 5,
-      },
+      }, //<hide-comment>
       {
         start: dyndatetime('y,m,d+1,2'),
         end: dyndatetime('y,m,d+1,10'),

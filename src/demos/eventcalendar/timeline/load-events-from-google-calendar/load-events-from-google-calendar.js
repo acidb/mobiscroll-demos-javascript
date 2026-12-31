@@ -15,8 +15,8 @@ export default {
     var googleCalendarSync = mobiscroll.googleCalendarSync;
     var calendars = [
       { id: 'en.french#holiday@group.v.calendar.google.com', name: 'Holidays in France', color: '#D81B60' },
-      { id: 'en.hungarian#holiday@group.v.calendar.google.com', name: 'Holidays in Hungary', color: '#AD1457' },
       { id: 'en.german#holiday@group.v.calendar.google.com', name: 'Holidays in Germany', color: '#F4511E' },
+      { id: 'en.hungarian#holiday@group.v.calendar.google.com', name: 'Holidays in Hungary', color: '#AD1457' },
       { id: 'en.indian#holiday@group.v.calendar.google.com', name: 'Holidays in India', color: '#E4C441' },
       { id: 'en.romanian#holiday@group.v.calendar.google.com', name: 'Holidays in Romania', color: '#0B8043' },
       { id: 'en.uk#holiday@group.v.calendar.google.com', name: 'Holidays in United Kingdom', color: '#3F51B5' },
@@ -46,8 +46,10 @@ export default {
     }
 
     function onError(resp) {
+      var error = resp && (resp.error || (resp.result && resp.result.error && resp.result.error.message));
+
       mobiscroll.toast({
-        message: resp.error ? resp.error : resp.result.error.message,
+        message: typeof resp === 'string' ? resp : error || 'An error occurred',
       });
     }
 

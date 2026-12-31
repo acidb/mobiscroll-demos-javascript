@@ -45,7 +45,7 @@ export default {
 
       switch (recurrenceCondition) {
         case 'until':
-          text += ' until ' + mobiscroll.formatDate('MMMM D, YYYY', new Date(recurrenceUntil));
+          text += recurrenceUntil ? ' until ' + mobiscroll.formatDate('MMMM D, YYYY', new Date(recurrenceUntil + 'T00:00:00')) : '';
           break;
         case 'count':
           text += ', ' + recurrenceCount + ' times';
@@ -99,7 +99,8 @@ export default {
           }
           switch (recurrenceCondition) {
             case 'until':
-              rule.until = recurrenceUntil;
+              // The last day is included
+              rule.until = recurrenceUntil && recurrenceUntil + 'T23:59:59';
               break;
             case 'count':
               rule.count = recurrenceCount;
@@ -164,6 +165,13 @@ export default {
       return recurrenceType;
     }
 
+    // Returns the last day of a series, an end before the event's time leaves that day out
+    function getLastDay(until, start) {
+      var d = new Date(until);
+      d.setHours(d.getHours() - start.getHours(), d.getMinutes() - start.getMinutes(), d.getSeconds() - start.getSeconds());
+      return mobiscroll.formatDate('YYYY-MM-DD', d);
+    }
+
     function toggleDatetimePicker(allDay) {
       // Toggle between date and datetime picker
       eventStartEndPicker.setOptions({
@@ -222,6 +230,20 @@ export default {
       calendar.navigate(new Date(year + addYear, month + addMonth, day, d.getHours()));
     }
 
+    // Without an earlier event, this and the following events are the whole series
+    function isWholeSeries() {
+      var seriesStart = new Date(originalRecurringEvent.start);
+      var start = new Date(eventOccurrence.start);
+      return (
+        recurrenceEditMode === 'following' &&
+        // A series without a start date has earlier events too
+        seriesStart <= start &&
+        !calendar.getEvents(seriesStart, start).some(function (event) {
+          return event.id === originalRecurringEvent.id && new Date(event.start) < start;
+        })
+      );
+    }
+
     function updateRecurringEvent() {
       var editFromPopup = addEditPopup.isVisible();
 
@@ -252,11 +274,15 @@ export default {
         calendar.addEvent(result.newEvent);
       }
 
-      calendar.updateEvent(result.updatedEvent);
+      if (isWholeSeries()) {
+        calendar.removeEvent(originalRecurringEvent);
+      } else {
+        calendar.updateEvent(result.updatedEvent);
+      }
     }
 
     function deleteRecurringEvent() {
-      switch (recurrenceEditMode) {
+      switch (isWholeSeries() ? 'all' : recurrenceEditMode) {
         case 'following':
           // The end date is included, so end the series right before the deleted event
           originalRecurringEvent.recurring.until = new Date(+new Date(eventOccurrence.start) - 1);
@@ -296,12 +322,12 @@ export default {
       recurrenceDay = recurringRule.day || 1;
       recurrenceWeekDays = recurringRule.weekDays || 'SU';
       recurrenceCount = recurringRule.count || 10;
-      recurrenceUntil = recurringRule.until;
+      recurrenceUntil = recurringRule.until && getLastDay(recurringRule.until, new Date(eventStart));
 
       // Set event fields
       mobiscroll.getInst(eventTitleElm).value = eventTitle;
       mobiscroll.getInst(eventDescriptionElm).value = eventDescription;
-      mobiscroll.getInst(eventAllDayElm).value = eventAllDay;
+      mobiscroll.getInst(eventAllDayElm).checked = eventAllDay;
       eventStartEndPicker.setVal([eventStart, eventEnd]);
       eventRecurrenceSelect.setOptions({ data: getRecurrenceTypes(eventStart, eventRecurrence) });
       eventRecurrenceSelect.setVal(eventRecurrence);
@@ -394,6 +420,7 @@ export default {
                   title: eventTitle,
                   description: eventDescription,
                   allDay: eventAllDay,
+                  color: eventColor,
                   start: eventStart,
                   end: eventEnd,
                   recurring: getRecurrenceRule(),
@@ -561,7 +588,7 @@ export default {
         // If a date is missing, use the other one, or the event's own dates
         eventStart = dates[0] || dates[1] || editedEvent.start;
         eventEnd = dates[1] || dates[0] || editedEvent.end;
-        eventRecurrenceSelect.setOptions({ data: getRecurrenceTypes(eventStart) });
+        eventRecurrenceSelect.setOptions({ data: getRecurrenceTypes(eventStart, getEventRecurrence(editedEvent)) });
       },
     });
 

@@ -64,8 +64,11 @@ export default {
     }
 
     function onError(resp) {
+      var error = resp && (resp.error || (resp.result && resp.result.error && resp.result.error.message));
+
+      isLoading(false);
       mobiscroll.toast({
-        message: resp.error ? resp.error : resp.result.error.message,
+        message: typeof resp === 'string' ? resp : error || 'An error occurred',
       });
     }
 

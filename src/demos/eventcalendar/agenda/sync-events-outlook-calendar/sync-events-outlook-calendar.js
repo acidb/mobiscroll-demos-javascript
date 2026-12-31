@@ -61,6 +61,7 @@ export default {
     }
 
     function onError(resp) {
+      isLoading(false);
       mobiscroll.toast({
         message: resp.message,
       });
