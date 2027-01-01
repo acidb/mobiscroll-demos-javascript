@@ -27,7 +27,6 @@ export default {
     });
     var firstDay;
     var lastDay;
-    var lastRequest = 0;
 
     googleCalendarSync.init({
       apiKey: '<YOUR_GOOGLE_API_KEY>',
@@ -35,25 +34,15 @@ export default {
     });
 
     function loadEvents() {
-      var request = ++lastRequest;
       googleCalendarSync
         .getEvents(calendarIds, firstDay, lastDay)
         .then(function (resp) {
-          // Skip outdated answers: only the last request counts
-          if (request !== lastRequest) {
-            return;
-          }
-
           resp.forEach(function (event) {
             event.resource = event.googleCalendarId;
           });
           calInst.setEvents(resp);
         })
-        .catch(function (error) {
-          if (request === lastRequest) {
-            onError(error);
-          }
-        });
+        .catch(onError);
     }
 
     function onError(resp) {

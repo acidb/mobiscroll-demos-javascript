@@ -21,8 +21,6 @@ export default {
     var startDate;
     var endDate;
     var calendarIds = [];
-    var lastRequest = 0;
-    var lastSession = 0;
     var events = [];
     var readonlyCals = [];
     var debounce;
@@ -51,57 +49,42 @@ export default {
       });
     }
 
-    function loadEvents() {
-      var request = ++lastRequest;
-
-      loadingEvents(true);
-      // An error that getEvents() throws at once goes to the same catch
-      Promise.resolve()
-        .then(function () {
-          return outlookCalendarSync.getEvents(calendarIds, startDate, endDate);
-        })
-        .then(function (resp) {
-          // Skip outdated answers: only the last request counts
-          if (request !== lastRequest) {
-            return;
-          }
-
-          loadingEvents(false);
-          resp.forEach(function (event) {
-            event.resource = event.outlookCalendarId;
-          });
-          // Leave out the calendars that were switched off in the meantime
-          events = resp.filter(function (event) {
-            return calendarIds.indexOf(event.outlookCalendarId) !== -1;
-          });
-          inst.setEvents(events);
-        })
-        .catch(function (error) {
-          if (request === lastRequest) {
+    function loadEvents(checked, calendarId) {
+      if (checked) {
+        loadingEvents(true);
+        calendarIds.push(calendarId);
+        outlookCalendarSync
+          .getEvents([calendarId], startDate, endDate)
+          .then(function (resp) {
+            var newResource = calendarData[calendarId];
+            var newResources = myResources.slice();
+            newResources.push({ id: calendarId, name: newResource.name, color: newResource.color });
+            myResources = newResources;
+            loadingEvents(false);
+            resp.forEach(function (event) {
+              event.resource = event.outlookCalendarId;
+            });
+            events = events.concat(resp);
+            inst.setOptions({ resources: newResources, data: events });
+          })
+          .catch(function (error) {
             loadingEvents(false);
             onError(error);
-          }
-        });
-    }
-
-    function toggleCalendar(checked, calendarId) {
-      if (checked) {
-        calendarIds.push(calendarId);
-        myResources = myResources.concat({ id: calendarId, name: calendarData[calendarId].name, color: calendarData[calendarId].color });
-        inst.setOptions({ resources: myResources });
-        loadEvents();
+          });
       } else {
         var index = calendarIds.indexOf(calendarId);
-        myResources = myResources.filter(function (c) {
+        var newResources = myResources.slice();
+        newResources = newResources.filter(function (c) {
           return c.id !== calendarId;
         });
+        myResources = newResources;
         if (index !== -1) {
           calendarIds.splice(index, 1);
         }
         events = events.filter(function (event) {
           return event.outlookCalendarId !== calendarId;
         });
-        inst.setOptions({ resources: myResources, data: events });
+        inst.setOptions({ resources: newResources, data: events });
       }
     }
 
@@ -127,18 +110,11 @@ export default {
     }
 
     function onSignedIn() {
-      var session = ++lastSession;
-
       toggleContainers(true);
 
       outlookCalendarSync
         .getCalendars()
         .then(function (calendars) {
-          // Skip the answer after a log-out
-          if (session !== lastSession) {
-            return;
-          }
-
           var calList = '';
 
           calendars.sort(function (c) {
@@ -180,25 +156,31 @@ export default {
           var calendarList = document.getElementById('outlook-cal-list');
           calendarList.innerHTML = calList;
 
-          loadEvents();
+          loadingEvents(true);
+
+          outlookCalendarSync
+            .getEvents(calendarIds, startDate, endDate)
+            .then(function (resp) {
+              loadingEvents(false);
+              resp.forEach(function (event) {
+                event.resource = event.outlookCalendarId;
+              });
+              events = resp;
+              inst.setEvents(events);
+            })
+            .catch(function (error) {
+              loadingEvents(false);
+              onError(error);
+            });
 
           mobiscroll.enhance(calendarList);
         })
-        .catch(function (error) {
-          if (session === lastSession) {
-            onError(error);
-          }
-        });
+        .catch(onError);
     }
 
     function onSignedOut() {
-      // The answers of running requests are outdated too
-      ++lastRequest;
-      ++lastSession;
-      loadingEvents(false);
       toggleContainers(false);
       popup.close();
-      document.getElementById('outlook-cal-list').innerHTML = '';
       mobiscroll.getInst(editButton).checked = false;
       toggleEditing(false);
       calendarIds = [];
@@ -253,8 +235,22 @@ export default {
         endDate = args.viewEnd;
         clearTimeout(debounce);
         debounce = setTimeout(function () {
-          if (calendarIds.length) {
-            loadEvents();
+          if (outlookCalendarSync.isSignedIn()) {
+            loadingEvents(true);
+            outlookCalendarSync
+              .getEvents(calendarIds, startDate, endDate)
+              .then(function (resp) {
+                loadingEvents(false);
+                resp.forEach(function (event) {
+                  event.resource = event.outlookCalendarId;
+                });
+                events = resp;
+                inst.setEvents(events);
+              })
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
           }
         }, 200);
       },
@@ -267,15 +263,9 @@ export default {
               message: 'This calendar is readonly',
             });
           } else {
-            var session = lastSession;
             outlookCalendarSync
               .addEvent(calendarId, event)
               .then(function (resp) {
-                // Skip the answer after a log-out
-                if (session !== lastSession) {
-                  return;
-                }
-
                 inst.removeEvent(event);
                 resp.resource = event.resource;
                 inst.addEvent(resp);
@@ -303,15 +293,9 @@ export default {
               if (result) {
                 var event = args.event;
                 var calendarId = event.outlookCalendarId;
-                var session = lastSession;
                 outlookCalendarSync
                   .updateEvent(calendarId, event)
                   .then(function () {
-                    // Skip the answer after a log-out
-                    if (session !== lastSession) {
-                      return;
-                    }
-
                     mobiscroll.toast({
                       message: 'Event updated on "' + calendarData[calendarId].name + '" calendar',
                     });
@@ -338,15 +322,9 @@ export default {
               if (result) {
                 var event = args.event;
                 var calendarId = event.outlookCalendarId;
-                var session = lastSession;
                 outlookCalendarSync
                   .deleteEvent(calendarId, event)
                   .then(function () {
-                    // Skip the answer after a log-out
-                    if (session !== lastSession) {
-                      return;
-                    }
-
                     inst.removeEvent(event);
                     events = events.filter(function (ev) {
                       return event.id !== ev.id;
@@ -389,7 +367,7 @@ export default {
     // Switch click
     popupElm.addEventListener('change', function (ev) {
       if (ev.target.classList.contains('outlook-calendar-switch')) {
-        toggleCalendar(ev.target.checked, ev.target.value);
+        loadEvents(ev.target.checked, ev.target.value);
       }
     });
 

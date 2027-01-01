@@ -18,7 +18,6 @@ export default {
     var view = 'week';
     var firstDay;
     var lastDay;
-    var lastRequest = 0;
 
     googleCalendarSync.init({
       apiKey: '<YOUR_GOOGLE_API_KEY>',
@@ -26,24 +25,16 @@ export default {
     });
 
     function loadEvents() {
-      var request = ++lastRequest;
       loadingEvents(true);
       googleCalendarSync
         .getEvents(CALENDAR_ID, firstDay, lastDay)
         .then(function (resp) {
-          // Skip outdated answers: only the last request counts
-          if (request !== lastRequest) {
-            return;
-          }
-
           loadingEvents(false);
           calInst.setEvents(resp);
         })
         .catch(function (error) {
-          if (request === lastRequest) {
-            loadingEvents(false);
-            onError(error);
-          }
+          loadingEvents(false);
+          onError(error);
         });
     }
 

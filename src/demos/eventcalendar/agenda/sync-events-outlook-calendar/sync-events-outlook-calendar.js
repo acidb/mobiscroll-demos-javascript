@@ -14,8 +14,6 @@ export default {
 
     var outlookCalendarSync = mobiscroll.outlookCalendarSync;
     var calendarIds = [];
-    var lastRequest = 0;
-    var lastSession = 0;
     var myEvents = [];
     var startDate;
     var endDate;
@@ -39,39 +37,18 @@ export default {
       }
     }
 
-    function loadEvents() {
-      var request = ++lastRequest;
-
-      isLoading(true);
-      // An error that getEvents() throws at once goes to the same catch
-      Promise.resolve()
-        .then(function () {
-          return outlookCalendarSync.getEvents(calendarIds, startDate, endDate);
-        })
-        .then(function (resp) {
-          // Skip outdated answers: only the last request counts
-          if (request !== lastRequest) {
-            return;
-          }
-
-          // Leave out the calendars that were switched off in the meantime
-          myEvents = resp.filter(function (event) {
-            return calendarIds.indexOf(event.outlookCalendarId) !== -1;
-          });
-          inst.setEvents(myEvents);
-          isLoading(false);
-        })
-        .catch(function (error) {
-          if (request === lastRequest) {
-            onError(error);
-          }
-        });
-    }
-
     function toggleCalendar(checked, calendarId) {
       if (checked) {
+        isLoading(true);
         calendarIds.push(calendarId);
-        loadEvents();
+        outlookCalendarSync
+          .getEvents([calendarId], startDate, endDate)
+          .then(function (resp) {
+            myEvents = myEvents.concat(resp);
+            inst.setEvents(myEvents);
+            isLoading(false);
+          })
+          .catch(onError);
       } else {
         calendarIds = calendarIds.filter(function (id) {
           return id !== calendarId;
@@ -91,18 +68,11 @@ export default {
     }
 
     function onSignedIn() {
-      var session = ++lastSession;
-
       toggleButtons(true);
       calendarIds = [];
       outlookCalendarSync
         .getCalendars()
         .then(function (calendars) {
-          // Skip the answer after a log-out
-          if (session !== lastSession) {
-            return;
-          }
-
           var calList = '';
 
           calendars.sort(function (c) {
@@ -125,26 +95,24 @@ export default {
           calendarList.innerHTML = calList;
           mobiscroll.enhance(calendarList);
 
-          loadEvents();
+          isLoading(true);
+
+          return outlookCalendarSync.getEvents(calendarIds, startDate, endDate);
         })
-        .catch(function (error) {
-          if (session === lastSession) {
-            onError(error);
-          }
-        });
+        .then(function (resp) {
+          myEvents = resp;
+          inst.setEvents(myEvents);
+          isLoading(false);
+        })
+        .catch(onError);
     }
 
     function onSignedOut() {
-      // The answers of running requests are outdated too
-      ++lastRequest;
-      ++lastSession;
-      isLoading(false);
       toggleButtons(false);
       calendarIds = [];
       myEvents = [];
       inst.setEvents([]);
       popup.close();
-      calendarList.innerHTML = '';
     }
 
     var inst = mobiscroll.eventcalendar('#demo-sync-outlook-cal', {
@@ -157,8 +125,16 @@ export default {
         endDate = args.viewEnd;
         clearTimeout(timer);
         timer = setTimeout(function () {
-          if (calendarIds.length) {
-            loadEvents();
+          if (outlookCalendarSync.isSignedIn()) {
+            isLoading(true);
+            outlookCalendarSync
+              .getEvents(calendarIds, startDate, endDate)
+              .then(function (resp) {
+                myEvents = resp;
+                inst.setEvents(myEvents);
+                isLoading(false);
+              })
+              .catch(onError);
           }
         }, 200);
       },
