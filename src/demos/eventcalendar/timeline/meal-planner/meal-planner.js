@@ -281,15 +281,15 @@ export default {
 
     appendTypes();
 
-    nameInput.addEventListener('change', function (ev) {
+    nameInput.addEventListener('input', function (ev) {
       tempMeal.title = ev.target.value;
     });
 
-    caloriesInput.addEventListener('change', function (ev) {
+    caloriesInput.addEventListener('input', function (ev) {
       tempMeal.calories = ev.target.value;
     });
 
-    notesTextarea.addEventListener('change', function (ev) {
+    notesTextarea.addEventListener('input', function (ev) {
       tempMeal.notes = ev.target.value;
     });
 

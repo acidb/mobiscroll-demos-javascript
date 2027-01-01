@@ -346,10 +346,13 @@ export default {
         var eventContainerWidth = progressBar.parentElement.offsetWidth;
         var initialMouseX = event.pageX;
         var initialProgress = (progressBar.offsetWidth / eventContainerWidth) * 100;
+        var newProgress;
+
+        isDraggingProgress = true;
 
         function onMouseMove(e) {
           var mouseXOffset = e.pageX - initialMouseX;
-          var newProgress = Math.round(initialProgress + (mouseXOffset / eventContainerWidth) * 100);
+          newProgress = Math.round(initialProgress + (mouseXOffset / eventContainerWidth) * 100);
 
           eventProgress = Math.max(0, Math.min(100, newProgress));
 
@@ -358,8 +361,6 @@ export default {
 
           var progressLabel = progressArrow.closest('.mds-progress-event').querySelector('.mds-progress-label');
           progressLabel.textContent = eventProgress.toFixed(0) + '%';
-
-          isDraggingProgress = true;
         }
 
         function onMouseUp() {
@@ -377,8 +378,10 @@ export default {
             return event.id === eventId;
           });
 
-          eventToUpdate.progress = eventProgress;
-          calendar.updateEvent(eventToUpdate);
+          if (newProgress !== undefined) {
+            eventToUpdate.progress = eventProgress;
+            calendar.updateEvent(eventToUpdate);
+          }
         }
 
         document.addEventListener('mousemove', onMouseMove);
