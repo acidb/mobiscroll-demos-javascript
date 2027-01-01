@@ -336,12 +336,12 @@ export default {
         <div id="demo-logged-out-cont">
             <div class="mbsc-form-group-inset mbsc-align-center">
                 <p class="mbsc-italic mbsc-txt-muted">Log into your Google account to view and edit your Google Calendar events</p>
-                <button mbsc-button id="demo-google-cal-sign-in" class="md-sync-events-google-button mbsc-button-block">Sync my google calendars</button>
+                <button mbsc-button id="demo-google-cal-sign-in" class="md-sync-events-google-button mbsc-button-block">Sign in with Google</button>
             </div>
         </div>
         <div id="demo-logged-in-cont" style="display:none">
             <div class="mbsc-form-group-inset mbsc-align-center">
-                <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.</p>
+                <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation before an event is updated or deleted.</p>
             </div>
             <div class="mbsc-form-group-inset">
                 <label>
