@@ -192,6 +192,24 @@ export default {
         mobiscroll.toast({
           message: args.event.title + ' unscheduled',
         });
+
+        var event = args.event;
+        var eventLength = Math.abs(new Date(event.end) - new Date(event.start)) / (60 * 60 * 1000);
+        var elm = document.createElement('div');
+
+        elm.setAttribute('id', 'md-event-' + event.id);
+        elm.classList.add('docs-appointment-task');
+        elm.style.background = event.color;
+        elm.innerHTML =
+          '<div>' + event.title + ' - ' + event.job + '</div><div>' + eventLength + ' hour' + (eventLength > 1 ? 's' : '') + '</div>';
+
+        event.unscheduled = true;
+
+        document.getElementById('md-docs-tasks').appendChild(elm);
+
+        mobiscroll.draggable('#md-event-' + event.id, {
+          dragData: event,
+        });
       },
       onEventDragEnter: function () {
         myCalendar.setOptions({
@@ -215,26 +233,7 @@ export default {
     });
 
     mobiscroll.dropcontainer('#md-docs-appointment-cont', {
-      onItemDrop: function (args) {
-        if (args.data) {
-          var event = args.data;
-          var eventLength = Math.abs(new Date(event.end) - new Date(event.start)) / (60 * 60 * 1000);
-          var elm = document.createElement('div');
-
-          elm.setAttribute('id', 'md-event-' + event.id);
-          elm.classList.add('docs-appointment-task');
-          elm.style.background = event.color;
-          elm.innerHTML =
-            '<div>' + event.title + ' - ' + event.job + '</div><div>' + eventLength + ' hour' + (eventLength > 1 ? 's' : '') + '</div>';
-
-          event.unscheduled = true;
-
-          document.getElementById('md-docs-tasks').appendChild(elm);
-
-          mobiscroll.draggable('#md-event-' + event.id, {
-            dragData: event,
-          });
-        }
+      onItemDrop: function () {
         externalCont.style.backgroundColor = '';
       },
       onItemDragEnter: function (args) {

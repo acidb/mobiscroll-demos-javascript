@@ -29,6 +29,7 @@ export default {
       controls: ['calendar'],
       select: 'range',
       returnFormat: 'moment',
+      moment: moment,
       onChange: function (event, inst) {
         updateValue('returnMoment', inst);
       },
@@ -65,8 +66,8 @@ export default {
     function updateValue(id, inst) {
       setTimeout(function () {
         if (id == 'returnMoment') {
-          var value = inst.getVal();
-          document.getElementById(id).innerHTML = value[0].format() + ' - ' + value[1].format();
+          var value = inst.getVal() || [];
+          document.getElementById(id).innerHTML = (value[0] ? value[0].format() : '') + (value[1] ? ' - ' + value[1].format() : '');
         } else {
           document.getElementById(id).innerHTML = inst.getVal();
         }
