@@ -142,6 +142,7 @@ export default {
                 start: ev.start,
                 end: ev.end,
                 resource: tempMeal.resource,
+                allDay: true,
               });
 
               restoreMeal = false;
@@ -164,6 +165,18 @@ export default {
       popup.open();
     }
 
+    function showUndo(meal) {
+      mobiscroll.snackbar({
+        button: {
+          action: function () {
+            calendar.addEvent(meal);
+          },
+          text: 'Undo',
+        },
+        message: 'Event deleted',
+      });
+    }
+
     calendar = mobiscroll.eventcalendar('#demo-meal-planner', {
       view: {
         timeline: {
@@ -181,6 +194,7 @@ export default {
       extendDefaultEvent: function () {
         return {
           title: 'New meal',
+          allDay: true,
         };
       },
       onEventCreated: function (args) {
@@ -197,6 +211,9 @@ export default {
         if (!popup.isVisible()) {
           editMealPopup(args);
         }
+      },
+      onEventDeleted: function (args) {
+        showUndo(args.event);
       },
       renderResource: function (resource) {
         return (
@@ -298,18 +315,8 @@ export default {
       calendar.removeEvent(tempMeal);
       popup.close();
 
-      // Save a local reference to the deleted event
-      var deletedMeal = tempMeal;
-
-      mobiscroll.snackbar({
-        button: {
-          action: function () {
-            calendar.addEvent(deletedMeal);
-          },
-          text: 'Undo',
-        },
-        message: 'Event deleted',
-      });
+      // Undo brings back the meal as it was saved
+      showUndo(oldMeal);
     });
   },
   // eslint-disable-next-line es5/no-template-literals

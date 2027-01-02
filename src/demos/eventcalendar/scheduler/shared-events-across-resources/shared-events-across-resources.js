@@ -26,9 +26,47 @@ export default {
         segmentedInst.checked = resources.indexOf(value) !== -1;
       }
 
+      setButtons(resources.length);
+
       // Set anchor for the popup
       popup.setOptions({ anchor: args.target ? args.target : args.domEvent.target });
       popup.open();
+    }
+
+    function setButtons(participantCount) {
+      popup.setOptions({
+        buttons: [
+          'cancel',
+          {
+            text: 'OK',
+            keyCode: 'enter',
+            // At least one participant is required
+            disabled: !participantCount,
+            handler: function () {
+              var selected = [];
+
+              for (var i = 0; i < nameSegmented.length; i++) {
+                var segmented = nameSegmented[i];
+                var segmentedInst = mobiscroll.getInst(segmented);
+
+                if (segmentedInst.checked) {
+                  selected.push(+segmented.value);
+                }
+              }
+
+              tempEvent.title = titleInput.value;
+              tempEvent.resource = selected;
+
+              deleteEvent = false;
+
+              // Update event with the new properties on OK button click
+              calendar.updateEvent(tempEvent);
+              popup.close();
+            },
+            cssClass: 'mbsc-popup-button-primary',
+          },
+        ],
+      });
     }
 
     var tempEvent;
@@ -138,34 +176,6 @@ export default {
       contentPadding: false,
       touchUi: false,
       width: 350,
-      buttons: [
-        'cancel',
-        {
-          text: 'OK',
-          keyCode: 'enter',
-          handler: function () {
-            var selected = [];
-
-            for (var i = 0; i < nameSegmented.length; i++) {
-              var segmented = nameSegmented[i];
-              var segmentedInst = mobiscroll.getInst(segmented);
-
-              if (segmentedInst.checked) {
-                selected.push(+segmented.value);
-              }
-            }
-
-            tempEvent.resource = selected;
-
-            deleteEvent = false;
-
-            // Update event with the new properties on OK button click
-            calendar.updateEvent(tempEvent);
-            popup.close();
-          },
-          cssClass: 'mbsc-popup-button-primary',
-        },
-      ],
       onClose: function () {
         if (deleteEvent) {
           calendar.removeEvent(tempEvent);
@@ -173,8 +183,10 @@ export default {
       },
     });
 
-    titleInput.addEventListener('input', function (ev) {
-      tempEvent.title = ev.target.value;
+    nameSegmented.forEach(function (segmented) {
+      segmented.addEventListener('change', function () {
+        setButtons(document.querySelectorAll('[name="demo-shared-events-select"]:checked').length);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

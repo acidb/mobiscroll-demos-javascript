@@ -377,7 +377,7 @@ export default {
       {
         id: 28,
         start: dyndatetime('y,m,d,15'),
-        end: dyndatetime('y,m,17,30'),
+        end: dyndatetime('y,m,d,17,30'),
         title: 'Operating crane for material transport',
         resource: 14,
       },

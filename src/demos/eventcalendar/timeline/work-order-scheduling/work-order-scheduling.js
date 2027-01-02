@@ -503,8 +503,8 @@ export default {
       calendar.removeEvent(tempEvent);
       popup.close();
 
-      // Save a local reference to the deleted event
-      var deletedEvent = tempEvent;
+      // Undo brings back the event as it was saved
+      var deletedEvent = oldEvent;
 
       mobiscroll.snackbar({
         button: {
