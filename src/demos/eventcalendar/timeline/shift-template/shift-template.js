@@ -9,6 +9,18 @@ export default {
       // theme
     });
 
+    function getShiftTimes(ev) {
+      var d = ev.start;
+      var start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), ev.slot == 1 ? 7 : 12);
+      var end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), ev.slot == 1 ? 13 : 18);
+
+      return {
+        title: formatDate('HH:mm', start) + ' - ' + formatDate('HH:mm', end),
+        start: start,
+        end: end,
+      };
+    }
+
     var formatDate = mobiscroll.formatDate;
     var staff = [
       {
@@ -185,9 +197,7 @@ export default {
         },
       ],
       onEventUpdate: function (args, inst) {
-        var event = Object.assign({}, args.event);
-        event.title = event.slot === 1 ? '07:00 - 13:00' : '12:00 - 18:00';
-        inst.updateEvent(event);
+        inst.updateEvent(Object.assign({}, args.event, getShiftTimes(args.event)));
         return false;
       },
       renderSlot: function (args) {
@@ -205,17 +215,7 @@ export default {
           '</div>'
         );
       },
-      extendDefaultEvent: function (ev) {
-        var d = ev.start;
-        var start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), ev.slot == 1 ? 7 : 12);
-        var end = new Date(d.getFullYear(), d.getMonth(), d.getDate(), ev.slot == 1 ? 13 : 18);
-
-        return {
-          title: formatDate('HH:mm', start) + ' - ' + formatDate('HH:mm', end),
-          start: start,
-          end: end,
-        };
-      },
+      extendDefaultEvent: getShiftTimes,
     });
   },
   // eslint-disable-next-line es5/no-template-literals

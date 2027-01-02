@@ -70,7 +70,7 @@ export default {
               success = true;
               saveEvent(event);
             },
-            addEditPopup: 'mbsc-popup-button-primary',
+            cssClass: 'mbsc-popup-button-primary',
           },
         ],
         renderHeader: function () {
@@ -136,6 +136,18 @@ export default {
       });
 
       addEditPopup.open();
+    }
+
+    function showDeletedMessage(event) {
+      mobiscroll.snackbar({
+        button: {
+          action: function () {
+            calendar.addEvent(event);
+          },
+          text: 'Undo',
+        },
+        message: 'Shift deleted',
+      });
     }
 
     var formatDate = mobiscroll.formatDate;
@@ -655,6 +667,9 @@ export default {
           message: "Can't create shift",
         });
       },
+      onEventDeleted: function (args) {
+        showDeletedMessage(args.event);
+      },
       onEventUpdated: function (args) {
         var event = args.event;
         if (event.slot !== args.oldEvent.slot) {
@@ -708,18 +723,7 @@ export default {
 
       addEditPopup.close();
 
-      // Save a local reference to the deleted event
-      var deletedEvent = shift;
-
-      mobiscroll.snackbar({
-        button: {
-          action: function () {
-            calendar.addEvent(deletedEvent);
-          },
-          text: 'Undo',
-        },
-        message: 'Shift deleted',
-      });
+      showDeletedMessage(shift);
     });
   },
   // eslint-disable-next-line es5/no-template-literals
