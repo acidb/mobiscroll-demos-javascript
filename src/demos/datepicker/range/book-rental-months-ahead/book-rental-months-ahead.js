@@ -9,7 +9,6 @@ export default {
       // theme
     });
 
-    var formatDate = mobiscroll.formatDate;
     var parseDate = mobiscroll.parseDate;
     var now = new Date();
     var monthColors = [
@@ -122,10 +121,10 @@ export default {
         },
       },
       {
-        background: '#b2f1c080',
+        background: '#f7f7bb80',
         start: dyndatetime('y,10,1'),
         end: dyndatetime('y,10,31,23,59'),
-        cellCssClass: 'md-book-rental-bg-off',
+        cellCssClass: 'md-book-rental-bg-in',
         recurring: {
           repeat: 'yearly',
           month: 10,
@@ -212,9 +211,10 @@ export default {
 
         for (var i = 0; i < prices.length; ++i) {
           var price = prices[i];
-          var priceDate = parseDate('YYYY-M-D', price.date);
+          // The end of the day, so that the hours of a booking don't matter
+          var priceDate = parseDate('YYYY-M-D HH:mm', price.date + ' 23:59');
           var booked = bookings.find(function (b) {
-            return formatDate('YYYY-M-D', new Date(b.checkIn)) === price.date;
+            return priceDate >= endDate && new Date(b.checkIn) <= priceDate && priceDate < new Date(b.checkOut);
           });
           if (booked) {
             var checkIn = new Date(booked.checkIn);
@@ -228,6 +228,7 @@ export default {
               textColor: '#888',
             });
             invalids.push({
+              allDay: true,
               start: checkIn,
               end: newCheckOut,
             });
