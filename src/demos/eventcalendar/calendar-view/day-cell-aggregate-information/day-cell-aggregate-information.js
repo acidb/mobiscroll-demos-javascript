@@ -388,7 +388,7 @@ export default {
         setSelectedView(previousView);
       } else if (dayCont) {
         if (selectedView === 'week') {
-          setSelectedView('day', new Date(dayCont.dataset.date));
+          setSelectedView('day', new Date(+dayCont.dataset.date));
         }
       } else if (viewSwitch) {
         setSelectedView(target.value);
