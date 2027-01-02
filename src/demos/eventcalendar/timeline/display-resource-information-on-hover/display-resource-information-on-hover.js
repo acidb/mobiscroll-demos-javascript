@@ -324,6 +324,8 @@ export default {
 
     var tooltip = mobiscroll.popup('#demo-resource-info-popup', {
       display: 'anchored',
+      focusOnOpen: false,
+      scrollLock: false,
       showOverlay: false,
       touchUi: false,
       width: 280,

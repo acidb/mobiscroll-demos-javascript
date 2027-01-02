@@ -190,6 +190,7 @@ export default {
     document.querySelector('.mds-reorder-cancel').addEventListener(
       'click',
       function () {
+        tempResources = [];
         updateHeaderBtns(false);
         calInst.setOptions({
           resources: resources.slice(),
