@@ -24,6 +24,10 @@ export default {
       newItem.setAttribute('data-drag-data', JSON.stringify(dragData));
       newItem.innerHTML = '<div>' + dragData.title + '</div><div>' + eventLength + ' hour' + (eventLength > 1 ? 's' : '') + '</div>';
       args.container.insertBefore(newItem, afterElement || null);
+      if (args.container.id === 'mds-event') {
+        newItem.id = 'mds-event-' + dragData.id;
+        mobiscroll.draggable(newItem, { dragData: dragData });
+      }
     }
 
     var myCalendar = mobiscroll.eventcalendar('#demo-drag-drop-sortable-dragula', {
@@ -35,15 +39,19 @@ export default {
       externalDrop: true,
       externalDrag: true,
       onEventCreated: function (args) {
-        if (draggedTask && args.action === 'externalDrop') {
-          draggedTask.remove();
+        var task = draggedTask || document.getElementById('mds-event-' + args.event.id);
+        if (task) {
+          args.event.list = task.parentNode.id;
+          task.remove();
         }
         mobiscroll.toast({
           message: args.event.title + ' added',
         });
-        var elm = document.getElementById('mds-event-' + args.event.id);
-        if (elm) {
-          elm.remove();
+      },
+      onEventDelete: function (args) {
+        // Only for the Delete key: a task dragged to a list is added when it's dropped
+        if (args.event.list && args.domEvent.type === 'keydown') {
+          addToExternalList({ container: document.getElementById(args.event.list), dragData: args.event });
         }
       },
       onEventDeleted: function (args) {
